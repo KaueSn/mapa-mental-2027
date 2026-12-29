@@ -31,7 +31,7 @@ create policy "somente o dono" on sistema2027_state for all to authenticated
 No navegador só pode existir a chave pública (anon), nunca a `service_role`.
 
 ## Provisórios / aguardando confirmação
-- Horário oficial, trajeto e horário de treino.
+- Horário oficial, trajeto (estimativa de ~1h50 por trecho e 30 min de margem na ida) e horário de treino.
 - Primeiro salário, aproveitamento por escrito e matrícula na faculdade (liberam ADM; o primeiro libera Inglês).
 - Prazos da mini-reserva, da reserva e da moradia.
 - Horários de blocos, metas mensais e prioridades são propostas ajustáveis.
