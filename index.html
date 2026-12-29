@@ -3,317 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa Anual 2027</title>
+<title>Mapa Mental 2027 — Evoluir de dentro pra fora</title>
+<meta name="description" content="Mapa mental radial de 2027: fases, meses, semana, agenda-calendário e revisão.">
 <style>
-  /* Cores: edite aqui */
-  :root {
-    --fundo: #070B14;
-    --painel: rgba(16, 28, 48, 0.70);
-    --ciano: #22D3EE;
-    --borda: rgba(34, 211, 238, 0.35);
-    --texto: #E6F6FF;
-    --suave: #8AA4BF;
-    --ok: #34D399;
-    --atencao: #FBBF24;
-    --atrasado: #F87171;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    font-family: "Segoe UI", system-ui, sans-serif;
-    color: var(--texto);
-    line-height: 1.45;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
-      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px) 0 0 / 100% 32px,
-      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px) 0 0 / 32px 100%,
-      var(--fundo);
-  }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
-  .janela {
-    background: var(--painel);
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  .rotulo {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ciano);
-  }
-  .suave { color: var(--suave); font-size: 0.85rem; }
-  #objetivo {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 20px;
-    text-align: center;
-    border-color: var(--ciano);
-    box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
-  }
-  #objetivo h1 { font-size: 1.4rem; margin: 6px 0 12px; font-weight: 600; }
-  #resumo { margin-top: 10px; font-size: 0.9rem; }
-  .barra {
-    height: 6px;
-    background: rgba(138, 164, 191, 0.2);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .barra span { display: block; height: 100%; background: var(--ciano); }
-  .conector { width: 1px; height: 24px; margin: 0 auto; background: var(--ciano); opacity: 0.6; }
-  #ramos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    align-items: start;
-    border-top: 1px solid var(--borda);
-    padding-top: 16px;
-  }
-  .ramo summary { list-style: none; cursor: pointer; padding: 14px; }
-  .ramo summary::-webkit-details-marker { display: none; }
-  .linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .ramo h2 { font-size: 1.05rem; font-weight: 600; }
-  .ramo summary .barra { margin-top: 10px; }
-  .metas { padding: 0 10px 10px; display: grid; gap: 8px; }
-  .meta {
-    width: 100%;
-    text-align: left;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    padding: 10px;
-    background: rgba(7, 11, 20, 0.55);
-    border: 1px solid rgba(138, 164, 191, 0.2);
-    border-radius: 4px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .meta:hover, .meta:focus-visible {
-    border-color: var(--ciano);
-    box-shadow: 0 0 10px rgba(34, 211, 238, 0.25);
-    outline: none;
-  }
-  .meta .barra { margin-top: 8px; }
-  .status {
-    font-size: 0.72rem;
-    white-space: nowrap;
-    padding: 2px 6px;
-    border: 1px solid currentColor;
-    border-radius: 3px;
-  }
-  .ok { color: var(--ok); }
-  .atencao { color: var(--atencao); }
-  .atrasado { color: var(--atrasado); }
-  #revisao { margin-top: 24px; padding: 16px; }
-  .abas { display: flex; gap: 8px; margin: 10px 0 14px; flex-wrap: wrap; }
-  .botao {
-    font: inherit;
-    color: var(--texto);
-    background: transparent;
-    border: 1px solid var(--borda);
-    border-radius: 4px;
-    padding: 6px 14px;
-    cursor: pointer;
-  }
-  .botao[aria-selected="true"] { background: rgba(34, 211, 238, 0.15); border-color: var(--ciano); }
-  .check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
-  .check input { margin-top: 4px; accent-color: var(--ciano); }
-  textarea {
-    width: 100%;
-    min-height: 90px;
-    margin-top: 6px;
-    padding: 10px;
-    font: inherit;
-    color: var(--texto);
-    background: rgba(7, 11, 20, 0.6);
-    border: 1px solid var(--borda);
-    border-radius: 4px;
-    resize: vertical;
-  }
-  dialog {
-    margin: auto;
-    width: min(440px, calc(100% - 32px));
-    padding: 20px;
-    color: var(--texto);
-    background: rgba(16, 28, 48, 0.94);
-    border: 1px solid var(--ciano);
-    border-radius: 6px;
-    box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
-  }
-  dialog::backdrop { background: rgba(3, 6, 12, 0.65); backdrop-filter: blur(4px); }
-  dialog h3 { margin: 4px 0 8px; }
-  dialog section { margin-top: 14px; }
-  dialog ul { list-style: none; }
-  dialog li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-  footer { margin-top: 16px; text-align: center; }
-  @media (max-width: 799px) {
-    #ramos { grid-template-columns: 1fr; }
-    #objetivo h1 { font-size: 1.2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-/* Ciclo 1: hierarquia visual */#objetivo{max-width:760px;padding:28px;border-width:2px}#objetivo h1{font-size:clamp(1.5rem,4vw,2.2rem)}.ramo{border-color:rgba(34,211,238,.18)}/* Ciclo 2: barras neutras; cor de status só nos selos */ .barra{background:#1E293B} .barra span{background:#94A3B8} /* Ciclo 3 (Perplexity): legibilidade */ .suave{color:#A9CFE0;line-height:1.55} /* Ciclo 4 (Claude): foco visível e alvo de toque */ .meta,.botao,summary{min-height:44px} .meta:focus-visible,.botao:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #67E8F9;outline-offset:3px} /* Ciclo 5 (ChatGPT): celular */ @media(max-width:640px){main{padding:18px 12px 28px}.meta{padding:14px}.status{white-space:normal;text-align:center}} /* Ciclo 6 (Perplexity): espaçamento e hierarquia */ #ramos{gap:20px} .ramo summary{padding:18px} .metas{gap:12px;padding:0 14px 14px} /* Ciclo 7 (Claude): diálogo contido com fundo desfocado */ dialog{max-height:85dvh;overflow:auto} dialog::backdrop{background:rgba(2,6,23,.72);backdrop-filter:blur(3px)} /* Ciclo 8 (ChatGPT): revisão mais confortável */ #revisao textarea{min-height:120px;line-height:1.55} .check{padding:10px 0} .check input{width:20px;height:20px;accent-color:#22D3EE} .abas{flex-wrap:wrap} /* Ciclo 9 (Perplexity): movimento reduzido completo */ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}} /* Ciclo 10 (Claude): seleção e elevação sutil */ ::selection{background:#164E63;color:#ECFEFF} .meta{transition:border-color .15s,background .15s,transform .15s} .meta:hover{transform:translateY(-1px)} </style>
-/* Ciclo 2: barras neutras; cor de status só nos selos */ .barra{background:#1E293B} .barra span{background:#94A3B8} /* Ciclo 3 (Perplexity): legibilidade */ .suave{color:#A9CFE0;line-height:1.55} /* Ciclo 4 (Claude): foco visível e alvo de toque */ .meta,.botao,summary{min-height:44px} .meta:focus-visible,.botao:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #67E8F9;outline-offset:3px} /* Ciclo 5 (ChatGPT): celular */ @media(max-width:640px){main{padding:18px 12px 28px}.meta{padding:14px}.status{white-space:normal;text-align:center}} /* Ciclo 6 (Perplexity): espaçamento e hierarquia */ #ramos{gap:20px} .ramo summary{padding:18px} .metas{gap:12px;padding:0 14px 14px} /* Ciclo 7 (Claude): diálogo contido com fundo desfocado */ dialog{max-height:85dvh;overflow:auto} dialog::backdrop{background:rgba(2,6,23,.72);backdrop-filter:blur(3px)} /* Ciclo 8 (ChatGPT): revisão mais confortável */ #revisao textarea{min-height:120px;line-height:1.55} .check{padding:10px 0} .check input{width:20px;height:20px;accent-color:#22D3EE} .abas{flex-wrap:wrap} /* Ciclo 9 (Perplexity): movimento reduzido completo */ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}} /* Ciclo 10 (Claude): seleção e elevação sutil */ ::selection{background:#164E63;color:#ECFEFF} .meta{transition:border-color .15s,background .15s,transform .15s} .meta:hover{transform:translateY(-1px)} </style></head>
+:root{--bg:#050a16;--panel:rgba(10,25,47,.82);--panel2:rgba(16,42,72,.72);--cyan:#38e1ff;--cyan2:#7df3ff;--line:rgba(56,225,255,.45);--text:#eaf8ff;--muted:#9fc3d9;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5;background:radial-gradient(900px 500px at 50% -10%,rgba(56,225,255,.20),transparent 60%),linear-gradient(rgba(56,225,255,.045) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(56,225,255,.045) 1px,transparent 1px) 0 0/34px 100%,var(--bg);overflow-x:hidden}
+main{width:min(1120px,100%);margin:0 auto;padding:20px 14px 48px}
+.window{background:var(--panel);border:1px solid var(--line);box-shadow:0 0 34px rgba(56,225,255,.16),inset 0 0 60px rgba(56,225,255,.05);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);padding:22px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-size:.72rem;font-weight:700}h1{margin:.25rem 0;font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;text-shadow:0 0 18px rgba(56,225,255,.55)}h2{color:var(--cyan2)}h3{margin:.2rem 0 .5rem}.sub{color:var(--muted);max-width:70ch}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);margin:18px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}.tab{flex:0 0 auto;border:1px solid var(--line);background:rgba(8,30,55,.85);color:var(--text);padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}.tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(56,225,255,.34),rgba(56,225,255,.12));box-shadow:0 0 18px rgba(56,225,255,.45)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.radial{position:relative;max-width:820px;margin:10px auto;aspect-ratio:1/.86}.radial svg{position:absolute;inset:0;width:100%;height:100%}.radial line{stroke:rgba(56,225,255,.55);stroke-width:.45}.radial circle.ring{fill:none;stroke:rgba(56,225,255,.18);stroke-width:.35}
+.center,.node{position:absolute;transform:translate(-50%,-50%);text-align:center;border:1px solid var(--cyan);background:radial-gradient(circle at 50% 35%,rgba(125,243,255,.30),rgba(7,28,52,.94) 68%);color:var(--text);box-shadow:0 0 24px rgba(56,225,255,.38);cursor:pointer;font:inherit}
+.center{left:50%;top:50%;width:190px;height:190px;border-radius:50%;padding:22px}.center b{display:block;font-size:2.6rem;line-height:1;color:#fff;text-shadow:0 0 16px var(--cyan)}.center span{color:var(--cyan2);font-size:.9rem}
+.node{width:168px;min-height:76px;padding:10px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.node b{display:block;color:#fff}.node small{color:var(--muted)}.node[aria-pressed="true"]{background:linear-gradient(180deg,rgba(56,225,255,.42),rgba(10,45,78,.95))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.card{background:var(--panel2);border:1px solid rgba(56,225,255,.32);padding:16px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.tag{display:inline-block;border:1px solid var(--line);color:var(--cyan2);padding:2px 8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.muted{color:var(--muted)}ul{margin:.4rem 0;padding-left:1.15rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.kv div{border-top:1px solid var(--line);padding-top:8px}.kv b{color:var(--cyan);text-transform:uppercase;font-size:.78rem;letter-spacing:.12em}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:rgba(8,30,55,.9);color:var(--text);padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.4;cursor:default}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.dow{text-align:center;color:var(--cyan);font-weight:700;font-size:.82rem}.day{min-height:58px;border:1px solid rgba(56,225,255,.22);background:rgba(7,24,45,.72);padding:6px}.day.empty{border:0;background:transparent}.day.mark{border-color:var(--gold)}.day small{display:block;color:var(--gold);font-size:.68rem;line-height:1.25}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(56,225,255,.16);cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#12b8d8;flex:0 0 auto}textarea{width:100%;min-height:120px;background:rgba(4,16,32,.9);border:1px solid var(--line);color:var(--text);padding:12px;font:inherit}progress{width:100%;height:18px;accent-color:#12b8d8}footer{text-align:center;color:var(--muted);padding:18px;font-size:.9rem}
+@media(max-width:680px){.window{padding:16px 12px}.radial{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.radial svg{display:none}.center,.node{position:static;transform:none;width:auto;height:auto;min-height:96px}.center{grid-column:1/-1;border-radius:14px}.day{min-height:46px;padding:4px;font-size:.9rem}.day small{font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
 <main>
-  <header id="objetivo" class="janela">
-    <p class="rotulo" id="ano"></p>
-    <h1 id="titulo"></h1>
-    <div class="barra" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" id="barraGeral"><span></span></div>
-    <p id="resumo"></p>
-    <p class="suave" id="proxima"></p>
-  </header>
-  <div class="conector" aria-hidden="true"></div>
-  <div id="ramos"></div>
-  <section id="revisao" class="janela">
-    <p class="rotulo">Revisão</p>
-    <div class="abas" role="tablist">
-      <button type="button" class="botao" role="tab" data-tipo="semanal">Semanal (20 min)</button>
-      <button type="button" class="botao" role="tab" data-tipo="mensal">Mensal (60 min)</button>
-    </div>
-    <p class="suave" id="periodo"></p>
-    <div id="itens"></div>
-    <label class="suave" for="notas" id="rotuloNotas"></label>
-    <textarea id="notas"></textarea>
-  </section>
-  <footer class="suave">Dados de exemplo. Marcações e notas ficam salvas neste navegador.</footer>
+<section class="window" aria-labelledby="titulo">
+<p class="eyebrow">[ Sistema · Janela de status ]</p>
+<h1 id="titulo">2027 — Evoluir de dentro pra fora</h1>
+<p class="sub">Mapa mental radial do ano: primeiro a base interna, depois a expansão. Cada frente segue <strong>Meta + Prazo + Plano + Ações</strong>.</p>
+<div class="rule" aria-hidden="true"></div>
+<nav class="tabs" role="tablist" aria-label="Seções do mapa 2027">
+<button class="tab" role="tab" id="tab-mapa" aria-controls="panel-mapa" aria-selected="true">Mapa</button>
+<button class="tab" role="tab" id="tab-meses" aria-controls="panel-meses" aria-selected="false" tabindex="-1">Meses</button>
+<button class="tab" role="tab" id="tab-semana" aria-controls="panel-semana" aria-selected="false" tabindex="-1">Semana</button>
+<button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" tabindex="-1">Agenda-Calendário</button>
+<button class="tab" role="tab" id="tab-revisao" aria-controls="panel-revisao" aria-selected="false" tabindex="-1">Revisão</button>
+</nav>
+<section role="tabpanel" id="panel-mapa" aria-labelledby="tab-mapa" tabindex="0">
+<h2>Mapa mental radial</h2><p class="muted">Toque em um nó para ver Meta, Prazo, Plano e Ações.</p>
+<div class="radial" id="radial">
+<svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="50" cy="43" r="30"></circle><line x1="50" y1="43" x2="18" y2="14"></line><line x1="50" y1="43" x2="50" y2="9"></line><line x1="50" y1="43" x2="82" y2="14"></line><line x1="50" y1="43" x2="84" y2="68"></line><line x1="50" y1="43" x2="50" y2="78"></line><line x1="50" y1="43" x2="16" y2="68"></line></svg>
+<button class="center" type="button" data-node="centro"><b>2027</b><span>evoluir de dentro<br>pra fora</span></button>
+</div>
+<article class="card" id="detalhe" aria-live="polite"></article>
+</section>
+<section role="tabpanel" id="panel-meses" aria-labelledby="tab-meses" tabindex="0" hidden><h2>Meses por fase</h2><div class="grid" id="meses"></div></section>
+<section role="tabpanel" id="panel-semana" aria-labelledby="tab-semana" tabindex="0" hidden>
+<h2>Semana · segunda a domingo</h2>
+<p class="sub">Âncoras diárias: <strong>acordar às 5:30</strong> e <strong>telas até às 21h</strong>.</p>
+<div class="grid" id="semana"></div>
+<article class="card" style="margin-top:14px"><span class="tag">Aguardando</span><h3>EQI — aguardando detalhes</h3><p>Sem horário definido por enquanto. Quando os detalhes chegarem, encaixar na semana sem quebrar as âncoras de 5:30 e 21h.</p></article>
+</section>
+<section role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0" hidden>
+<h2>Agenda-Calendário 2027</h2>
+<div class="calhead"><button class="btn" type="button" id="prev">← Mês anterior</button><h3 id="calTitulo" aria-live="polite"></h3><button class="btn" type="button" id="next">Próximo mês →</button></div>
+<div class="calendar" id="calendario"></div>
+<p class="muted">Marcos: 31/03 fim da Fase 1 · 31/08 fim da Fase 2 · 31/12 fim da Fase 3. EQI: aguardando detalhes, sem data/horário inventados.</p>
+</section>
+<section role="tabpanel" id="panel-revisao" aria-labelledby="tab-revisao" tabindex="0" hidden>
+<h2>Revisão</h2>
+<div class="grid"><article class="card"><h3>Revisão semanal</h3><div id="checkSemanal"></div></article><article class="card"><h3>Revisão mensal</h3><div id="checkMensal"></div></article></div>
+<article class="card" style="margin-top:14px"><h3>Progresso da revisão</h3><progress id="progresso" value="0" max="100"></progress><p id="progressoTexto" class="muted"></p>
+<label for="notas"><strong>Notas da revisão</strong> <span class="muted">(salvas só neste navegador)</span></label>
+<textarea id="notas" placeholder="O que evoluiu por dentro? O que ajustar na próxima semana?"></textarea>
+<p><button class="btn" type="button" id="limpar">Limpar marcações e notas</button></p></article>
+</section>
+</section>
+<footer>Sistema 2027 · base interna primeiro, expansão depois.</footer>
 </main>
-<dialog id="detalhe" aria-labelledby="dNome">
-  <p class="rotulo" id="dRamo"></p>
-  <h3 id="dNome"></h3>
-  <div id="dCorpo"></div>
-  <form method="dialog"><section><button class="botao">Fechar</button></section></form>
-</dialog>
 <script>
-// ===== EDITE AQUI: ano e objetivo central =====
-const ANO = 2027;
-const OBJETIVO = "Crescer a carteira com qualidade de atendimento";
-// ===== EDITE AQUI: ramos (3), metas (até 3 por ramo) e indicadores =====
-// status: "ok", "atencao" ou "atrasado"
-// resultado: atual e alvo definem a barra de progresso
-// processo: 2 indicadores semanais, no formato [nome, feito, alvo]
-const RAMOS = [
-  { nome: "Carteira", metas: [
-      { nome: "Captação líquida", status: "atencao", prazo: "31/12/2027", resultado: { nome: "Meta anual de captação", atual: 20, alvo: 100, unidade: "%" }, processo: [["Contatos feitos", 8, 15], ["Propostas enviadas", 2, 4]], acao: "Listar contatos prioritários da semana" },
-      { nome: "Clientes novos", status: "ok", prazo: "31/12/2027", resultado: { nome: "Clientes novos", atual: 6, alvo: 24, unidade: "" }, processo: [["Primeiras reuniões", 2, 2], ["Retornos realizados", 4, 5]], acao: "Agendar duas primeiras reuniões" },
-      { nome: "Retenção", status: "ok", prazo: "31/12/2027", resultado: { nome: "Meses dentro da meta de retenção", atual: 3, alvo: 12, unidade: "" }, processo: [["Contatos de acompanhamento", 10, 10], ["Pendências resolvidas", 3, 4]], acao: "Contatar clientes sem conversa recente" } ] },
-  { nome: "Relacionamento", metas: [
-      { nome: "Reuniões de revisão", status: "atencao", prazo: "31/12/2027", resultado: { nome: "Reuniões realizadas", atual: 18, alvo: 96, unidade: "" }, processo: [["Convites enviados", 3, 5], ["Reuniões preparadas", 1, 2]], acao: "Enviar convites para a próxima quinzena" },
-      { nome: "Indicações", status: "atrasado", prazo: "31/12/2027", resultado: { nome: "Clientes novos indicados", atual: 1, alvo: 12, unidade: "" }, processo: [["Pedidos de indicação", 0, 3], ["Agradecimentos enviados", 1, 1]], acao: "Pedir indicação em três conversas" },
-      { nome: "Materiais para clientes", status: "ok", prazo: "30/11/2027", resultado: { nome: "Materiais publicados", atual: 3, alvo: 11, unidade: "" }, processo: [["Rascunhos produzidos", 1, 1], ["Revisões concluídas", 1, 1]], acao: "Definir o tema do próximo material" } ] },
-  { nome: "Competência", metas: [
-      { nome: "Renda fixa", status: "ok", prazo: "30/06/2027", resultado: { nome: "Módulos concluídos", atual: 3, alvo: 8, unidade: "" }, processo: [["Horas de estudo", 3, 3], ["Resumos feitos", 1, 1]], acao: "Reservar os blocos de estudo da semana" },
-      { nome: "Certificação ou curso", status: "atencao", prazo: "30/09/2027", resultado: { nome: "Curso concluído", atual: 15, alvo: 100, unidade: "%" }, processo: [["Aulas assistidas", 1, 3], ["Exercícios resolvidos", 10, 30]], acao: "Marcar duas sessões de aulas" },
-      { nome: "Comunicação comercial", status: "ok", prazo: "31/10/2027", resultado: { nome: "Práticas avaliadas", atual: 2, alvo: 10, unidade: "" }, processo: [["Ensaios de apresentação", 1, 1], ["Pontos de melhoria anotados", 2, 2]], acao: "Ensaiar uma explicação de cinco minutos" } ] }
-];
-// ===== EDITE AQUI: roteiro das revisões =====
-const REVISOES = {
-  semanal: { itens: ["Atualizar indicadores de processo", "Identificar 1 bloqueio", "Escolher 3 prioridades"], notas: "Bloqueio e 3 prioridades da semana" },
-  mensal: { itens: ["Comparar resultado com a meta", "Decidir o que manter", "Decidir o que ajustar ou cortar"], notas: "Decisões do mês" }
-};
-// ===== Funcionamento (não precisa editar) =====
-const STATUS = { ok: "● No ritmo", atencao: "▲ Atenção", atrasado: "■ Atrasado" };
-const $ = id => document.getElementById(id);
-const pct = r => r.alvo ? Math.min(100, Math.max(0, Math.round(r.atual / r.alvo * 100))) : 0;
-const media = lista => lista.length ? Math.round(lista.reduce((a, b) => a + b, 0) / lista.length) : 0;
-const selo = s => `<span class="status ${s}">${STATUS[s]}</span>`;
-const barra = v => `<div class="barra" aria-hidden="true"><span style="width:${v}%"></span></div>`;
-function montarMapa() {
-  $("ano").textContent = "Objetivo " + ANO;
-  $("titulo").textContent = OBJETIVO;
-  const progressos = RAMOS.map(r => media(r.metas.map(m => pct(m.resultado))));
-  const geral = media(progressos);
-  $("barraGeral").firstElementChild.style.width = geral + "%";
-  $("barraGeral").setAttribute("aria-valuenow", geral);
-  const todas = RAMOS.flatMap(r => r.metas);
-  const contar = s => todas.filter(m => m.status === s).length;
-  $("resumo").innerHTML = `${geral}% concluído · <span class="atrasado">${contar("atrasado")} atrasada(s)</span> · <span class="atencao">${contar("atencao")} em atenção</span>`;
-  const foco = todas.find(m => m.status === "atrasado") || todas.find(m => m.status === "atencao") || todas[0];
-  $("proxima").textContent = "Próxima ação: " + foco.acao;
-  $("ramos").innerHTML = RAMOS.map((r, i) => `
-    <details class="ramo janela">
-      <summary>
-        <div class="linha"><h2>${r.nome}</h2><span class="rotulo">${progressos[i]}% ▾</span></div>
-        ${barra(progressos[i])}
-      </summary>
-      <div class="metas">
-        ${r.metas.map((m, j) => `
-          <button type="button" class="meta" data-ramo="${i}" data-meta="${j}" aria-haspopup="dialog">
-            <span class="linha"><span>${m.nome}</span>${selo(m.status)}</span>
-            ${barra(pct(m.resultado))}
-          </button>`).join("")}
-      </div>
-    </details>`).join("");
-}
-function abrirDetalhe(i, j) {
-  const m = RAMOS[i].metas[j];
-  const r = m.resultado;
-  $("dRamo").textContent = RAMOS[i].nome;
-  $("dNome").textContent = m.nome;
-  $("dCorpo").innerHTML = `
-    ${selo(m.status)} <span class="suave">Prazo: ${m.prazo}</span>
-    <section>
-      <p class="rotulo">Resultado (mensal)</p>
-      <ul><li><span>${r.nome}</span><strong>${r.atual}${r.unidade} de ${r.alvo}${r.unidade}</strong></li></ul>
-      ${barra(pct(r))}
-    </section>
-    <section>
-      <p class="rotulo">Processo (semanal)</p>
-      <ul>${m.processo.map(([nome, feito, alvo]) => `<li><span>${nome}</span><strong>${feito} de ${alvo}</strong></li>`).join("")}</ul>
-    </section>
-    <section>
-      <p class="rotulo">Próxima ação</p>
-      <p>${m.acao}</p>
-    </section>`;
-  $("detalhe").showModal();
-}
-function ler(chave) {
-  try { return JSON.parse(localStorage.getItem(chave)) || {}; } catch { return {}; }
-}
-function gravar(chave, valor) {
-  try { localStorage.setItem(chave, JSON.stringify(valor)); } catch {}
-}
-function periodoAtual(tipo) {
-  const hoje = new Date();
-  if (tipo === "mensal") {
-    return { chave: `${hoje.getFullYear()}-${hoje.getMonth() + 1}`, texto: hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) };
-  }
-  const d = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()));
-  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
-  const inicio = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  const semana = Math.ceil(((d - inicio) / 86400000 + 1) / 7);
-  return { chave: `${d.getUTCFullYear()}-S${semana}`, texto: `Semana ${semana} de ${d.getUTCFullYear()}` };
-}
-function mostrarRevisao(tipo) {
-  const periodo = periodoAtual(tipo);
-  const chave = `mapa-${tipo}-${periodo.chave}`;
-  const salvo = ler(chave);
-  document.querySelectorAll("[data-tipo]").forEach(b => b.setAttribute("aria-selected", b.dataset.tipo === tipo));
-  $("periodo").textContent = periodo.texto;
-  $("rotuloNotas").textContent = REVISOES[tipo].notas;
-  $("itens").innerHTML = REVISOES[tipo].itens.map((texto, i) => `
-    <label class="check"><input type="checkbox" data-i="${i}" ${salvo[i] ? "checked" : ""}><span>${texto}</span></label>`).join("");
-  $("notas").value = salvo.notas || "";
-  $("itens").onchange = e => { salvo[e.target.dataset.i] = e.target.checked; gravar(chave, salvo); };
-  $("notas").oninput = e => { salvo.notas = e.target.value; gravar(chave, salvo); };
-}
-const telaGrande = window.matchMedia("(min-width: 800px)");
-function ajustarRamos() {
-  document.querySelectorAll(".ramo").forEach(d => d.open = telaGrande.matches);
-}
-montarMapa();
-ajustarRamos();
-mostrarRevisao("semanal");
-telaGrande.addEventListener("change", ajustarRamos);
-$("ramos").addEventListener("click", e => {
-  const botao = e.target.closest(".meta");
-  if (botao) abrirDetalhe(botao.dataset.ramo, botao.dataset.meta);
-});
-document.querySelectorAll("[data-tipo]").forEach(b => b.addEventListener("click", () => mostrarRevisao(b.dataset.tipo)));
-$("detalhe").addEventListener("click", e => {
-  const caixa = $("detalhe").getBoundingClientRect();
-  const fora = e.clientX < caixa.left || e.clientX > caixa.right || e.clientY < caixa.top || e.clientY > caixa.bottom;
-  if (e.target === $("detalhe") && fora) $("detalhe").close();
-});
+"use strict";
+const fases=[
+{nome:"Fase 1 · Fundação",periodo:"jan–mar",meta:"Construir a base interna: rotina, corpo e foco estáveis.",prazo:"31 de março de 2027",plano:"Âncoras diárias simples e repetíveis, sem excesso de frentes.",acoes:["Acordar às 5:30 todos os dias","Telas até às 21h","Revisão semanal curta","Registrar o que funcionou"]},
+{nome:"Fase 2 · Expansão",periodo:"abr–ago",meta:"Expandir a partir da base: aprofundar projetos e capacidade.",prazo:"31 de agosto de 2027",plano:"Aumentar carga só onde a base aguentar, com revisão mensal.",acoes:["Blocos de foco maiores","Revisão mensal de metas","Ajustar plano sem abandonar âncoras","EQI: encaixar quando houver detalhes"]},
+{nome:"Fase 3 · Consolidação",periodo:"set–dez",meta:"Consolidar resultados e fechar o ano com clareza.",prazo:"31 de dezembro de 2027",plano:"Colher, organizar e preparar o próximo ciclo.",acoes:["Revisar metas do ano","Fechar pendências","Celebrar progresso","Planejar o ciclo seguinte"]}];
+const nos=[
+{id:"centro",titulo:"2027 · Centro",sub:"de dentro pra fora",meta:"Evoluir de dentro pra fora durante 2027.",prazo:"31 de dezembro de 2027",plano:"Fundação (jan–mar) → Expansão (abr–ago) → Consolidação (set–dez).",acoes:["Proteger as âncoras 5:30 e 21h","Revisar toda semana","Ajustar o plano, não a direção"]},
+{id:"f1",titulo:"Fase 1",sub:"jan–mar · Fundação",x:18,y:16,meta:fases[0].meta,prazo:fases[0].prazo,plano:fases[0].plano,acoes:fases[0].acoes},
+{id:"f2",titulo:"Fase 2",sub:"abr–ago · Expansão",x:50,y:10,meta:fases[1].meta,prazo:fases[1].prazo,plano:fases[1].plano,acoes:fases[1].acoes},
+{id:"f3",titulo:"Fase 3",sub:"set–dez · Consolidação",x:82,y:16,meta:fases[2].meta,prazo:fases[2].prazo,plano:fases[2].plano,acoes:fases[2].acoes},
+{id:"semana",titulo:"Semana",sub:"seg–dom · 5:30 → 21h",x:84,y:79,meta:"Semana repetível de segunda a domingo.",prazo:"Toda semana",plano:"Âncoras fixas nas pontas do dia e blocos flexíveis no meio.",acoes:["5:30 acordar","Bloco principal de foco","21h encerrar telas"]},
+{id:"revisao",titulo:"Revisão",sub:"semanal + mensal",x:50,y:91,meta:"Enxergar progresso e corrigir a rota cedo.",prazo:"Semanal e mensal",plano:"Checklists curtos e notas honestas.",acoes:["Revisar a semana","Revisar o mês","Definir o próximo passo"]},
+{id:"eqi",titulo:"EQI",sub:"aguardando detalhes",x:16,y:79,meta:"EQI — aguardando detalhes.",prazo:"A definir quando houver detalhes",plano:"Não inventar horário: aguardar informações e só então encaixar na agenda.",acoes:["Aguardar detalhes","Encaixar sem quebrar 5:30/21h","Atualizar mapa e agenda"]}];
+const radial=document.getElementById("radial"),detalhe=document.getElementById("detalhe");
+function mostrarNo(no){document.querySelectorAll("[data-node]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.node===no.id)));detalhe.innerHTML="<span class='tag'>"+no.sub+"</span><h3>"+no.titulo+"</h3><div class='kv'><div><b>Meta</b><p>"+no.meta+"</p></div><div><b>Prazo</b><p>"+no.prazo+"</p></div><div><b>Plano</b><p>"+no.plano+"</p></div><div><b>Ações</b><ul>"+no.acoes.map(a=>"<li>"+a+"</li>").join("")+"</ul></div></div>";}
+nos.slice(1).forEach(no=>{const b=document.createElement("button");b.type="button";b.className="node";b.dataset.node=no.id;b.style.left=no.x+"%";b.style.top=no.y+"%";b.setAttribute("aria-pressed","false");b.innerHTML="<b>"+no.titulo+"</b><small>"+no.sub+"</small>";b.addEventListener("click",()=>mostrarNo(no));radial.appendChild(b);});
+document.querySelector("[data-node='centro']").addEventListener("click",()=>mostrarNo(nos[0]));mostrarNo(nos[0]);
+const tabs=[...document.querySelectorAll("[role='tab']")];
+function ativar(tab,foco){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;});if(foco)tab.focus();}
+tabs.forEach((tab,i)=>{tab.addEventListener("click",()=>ativar(tab,false));tab.addEventListener("keydown",e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;if(e.key==="Home")j=0;if(e.key==="End")j=tabs.length-1;if(j!==null){e.preventDefault();ativar(tabs[j],true);}});});
+const mesesNomes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+document.getElementById("meses").innerHTML=mesesNomes.map((m,i)=>{const f=i<3?fases[0]:i<8?fases[1]:fases[2];return "<article class='card'><span class='tag'>"+f.nome+" · "+f.periodo+"</span><h3>"+m+" 2027</h3><p><strong>Meta:</strong> "+f.meta+"</p><p><strong>Prazo:</strong> fim de "+m.toLowerCase()+" (fase até "+f.prazo+")</p><p><strong>Plano:</strong> "+f.plano+"</p><p><strong>Ações:</strong></p><ul>"+f.acoes.map(a=>"<li>"+a+"</li>").join("")+"</ul></article>";}).join("");
+const dias=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+document.getElementById("semana").innerHTML=dias.map((d,i)=>"<article class='card'><span class='tag'>"+d+"</span><h3>"+(i<5?"Dia de construção":i===5?"Dia leve / organização":"Descanso + revisão")+"</h3><ul><li><strong>5:30</strong> — acordar e começar o dia</li><li>Bloco principal: prioridade do dia</li><li>Corpo e mente: movimento e pausa</li>"+(i===6?"<li>Revisão semanal</li>":"")+"<li><strong>21h</strong> — encerrar telas</li></ul></article>").join("");
+let mesAtual=new Date().getFullYear()===2027?new Date().getMonth():0;
+const marcos={"2-31":"Fim da Fase 1","7-31":"Fim da Fase 2","11-31":"Fim da Fase 3"};
+function calendario(){const cal=document.getElementById("calendario");document.getElementById("calTitulo").textContent=mesesNomes[mesAtual]+" de 2027";const primeiro=new Date(2027,mesAtual,1);const inicio=(primeiro.getDay()+6)%7;const total=new Date(2027,mesAtual+1,0).getDate();let html=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>"<div class='dow'>"+d+"</div>").join("");for(let i=0;i<inicio;i++)html+="<div class='day empty'></div>";for(let d=1;d<=total;d++){const marco=marcos[mesAtual+"-"+d];html+="<div class='day"+(marco?" mark":"")+"'>"+d+(marco?"<small>"+marco+"</small>":"")+"</div>";}cal.innerHTML=html;document.getElementById("prev").disabled=mesAtual===0;document.getElementById("next").disabled=mesAtual===11;}
+document.getElementById("prev").addEventListener("click",()=>{if(mesAtual>0){mesAtual--;calendario();}});
+document.getElementById("next").addEventListener("click",()=>{if(mesAtual<11){mesAtual++;calendario();}});calendario();
+const checks={semanal:["Âncora 5:30 cumprida na maioria dos dias","Telas encerradas às 21h","Prioridade da semana avançou","Próximo passo definido"],mensal:["Meta do mês revisada","Prazo da fase conferido","Plano ajustado se necessário","Ações do próximo mês listadas"]};
+function montarChecks(id,lista,chave){document.getElementById(id).innerHTML=lista.map((t,i)=>"<label class='check'><input type='checkbox' data-check='"+chave+"-"+i+"'><span>"+t+"</span></label>").join("");}
+montarChecks("checkSemanal",checks.semanal,"s");montarChecks("checkMensal",checks.mensal,"m");
+const notas=document.getElementById("notas");
+function progresso(){const todos=[...document.querySelectorAll("[data-check]")];const feitos=todos.filter(c=>c.checked).length;const pct=todos.length?Math.round(feitos/todos.length*100):0;document.getElementById("progresso").value=pct;document.getElementById("progressoTexto").textContent=feitos+" de "+todos.length+" itens marcados ("+pct+"%).";}
+function salvar(){try{const estado={};document.querySelectorAll("[data-check]").forEach(c=>estado[c.dataset.check]=c.checked);localStorage.setItem("mapa2027",JSON.stringify({estado:estado,notas:notas.value}));}catch(e){}progresso();}
+try{const salvo=JSON.parse(localStorage.getItem("mapa2027")||"null");if(salvo){document.querySelectorAll("[data-check]").forEach(c=>c.checked=Boolean(salvo.estado&&salvo.estado[c.dataset.check]));notas.value=salvo.notas||"";}}catch(e){}
+document.querySelectorAll("[data-check]").forEach(c=>c.addEventListener("change",salvar));notas.addEventListener("input",salvar);progresso();
+document.getElementById("limpar").addEventListener("click",()=>{document.querySelectorAll("[data-check]").forEach(c=>c.checked=false);notas.value="";try{localStorage.removeItem("mapa2027");}catch(e){}progresso();});
 </script>
 </body>
 </html>
