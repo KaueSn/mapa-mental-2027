@@ -51,6 +51,7 @@ ul{padding-left:20px;margin:.3em 0}
 .node,.node.core{position:static;transform:none;width:100%}
 .node.core{height:auto;border-radius:3px;padding:16px}
 }
+#day{scroll-margin-top:120px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
 .cal b{color:var(--cy);font-size:.75rem}
 .cal button{padding:2px;min-width:0;min-height:48px;font-size:.85rem}
@@ -59,6 +60,13 @@ ul{padding-left:20px;margin:.3em 0}
 .cal button[aria-pressed=true]{color:#03101f}
 input[type=number]{width:100%}
 .field{display:block;margin:6px 0}
+.items{list-style:none;padding:0;display:grid;gap:8px}
+.item{width:100%;text-align:left;display:grid;gap:2px;border-left:6px solid var(--cy)}
+.item.estudo{border-left:6px double #ffd166}
+.kind{display:inline-block;justify-self:start;border:1px solid var(--cy);padding:0 8px;font-size:.75rem;font-weight:700;color:var(--cy)}
+.estudo .kind,.kind.estudo{border-style:dashed;border-color:#ffd166;color:#ffd166}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#0a1730;color:var(--tx);border:2px solid var(--cy);padding:18px;box-shadow:0 0 30px #38e1ff66}
+dialog::backdrop{background:#000c}
 footer{text-align:center;color:var(--mu);padding:24px 0;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){
 .panel{animation:in .25s ease-out}
@@ -117,6 +125,11 @@ textarea,input,select{color:#000;background:#fff}
 </main>
 <footer>Sistema 2027 · Evoluir de dentro pra fora · Que seja 1% todo dia.</footer>
 </div>
+<dialog id="pop" aria-labelledby="popTitle">
+<p class="tag">[ Sistema · Detalhe do item ]</p>
+<h2 id="popTitle"></h2><div id="popBody"></div>
+<button id="popClose">Fechar</button>
+</dialog>
 <script>
 "use strict";
 const AREAS=[["Fé","#c9a7ff"],["Saúde","#5dffa9"],["Sono","#8ea2ff"],["EQI","#ff8fc7"],["Finanças","#ffd166"],["ADM","#38e1ff"],["Inglês","#ff9f68"],["Família","#ff8585"],["Aparência","#f2a6ff"],["Lazer","#b7f264"],["IA","#66f0dc"]];
@@ -318,6 +331,34 @@ const DAYS=[["Segunda","Treino","ADM: definir a primeira entrega","Inglês: voca
 DAYS.forEach(([d,move,focus,eng],i)=>$("#week").append(win("",el("h3",{},d),el("dl",{},
 el("dt",{},"5:30 · Acordar"),el("dd",{},"Fé · água · luz natural"),el("dt",{},"Manhã"),el("dd",{},move),el("dt",{},"Dia"),el("dd",{},focus),el("dt",{},"Fim do dia"),el("dd",{},eng+" · registro diário de EQI"),el("dt",{},"21:00 · Telas off"),el("dd",{},"Cuidados pessoais e desaceleração"),el("dt",{},"21:30–5:30 · Sono"),el("dd",{},i===6?"Semana planejada, dormir":"Dormir")))));
 
+/* Rotina por dia: [horário, "T" tarefa | "E" estudo, índice da área, título]. 0 = segunda */
+const AM=["Treino","Caminhada ou mobilidade","Treino","Caminhada ou mobilidade","Treino","Movimento livre","Descanso ativo"];
+const ENG=["vocabulário","escuta","conversação","leitura","revisão","série ou podcast","leitura leve"];
+const EXTRA=[
+[["08:00","T",5,"ADM: definir a primeira entrega"],["12:30","T",4,"Registrar gastos"]],
+[["08:00","T",5,"ADM: bloco de foco"],["12:30","E",10,"Estudo de IA"]],
+[["08:00","T",5,"ADM: resolver pendências"],["12:30","E",4,"Estudo de finanças"]],
+[["08:00","E",5,"Estudo de ADM: processos"],["12:30","E",10,"IA: aplicar em uma tarefa"]],
+[["08:00","T",5,"ADM: fechar a semana"],["12:30","T",4,"Conferir o orçamento"]],
+[["09:00","T",7,"Tempo com a família"],["14:00","T",9,"Bloco de lazer"]],
+[["09:00","T",7,"Fé e família"],["15:00","T",9,"Descanso e lazer"],["16:00","T",5,"Planejar a semana"],["17:00","T",4,"Revisar as finanças"]]];
+function itemsOf(d){const w=(d.getDay()+6)%7,m=d.getMonth();
+const list=[["05:30","T",2,"Acordar 5:30"],["05:40","T",0,"Momento de fé"],["06:15","T",1,AM[w]],["07:15","T",8,"Cuidado pessoal"],...EXTRA[w],["18:30","E",6,"Inglês: "+ENG[w]],["21:00","T",2,"Telas off (até 21h)"],["21:30","T",2,"Dormir"],["","T",3,"Registro diário de EQI"]];
+if(w<5)list.push(["19:30","T",7,"Presença em casa, sem telas"]);
+if(d.getDate()===1)list.push(["07:45","T",5,"Abrir o mês: "+PLAN[m][0]]);
+if(d.getDate()===lastDay(m).getDate())list.push(["17:30","T",5,"Revisão de "+MONTHS[m]]);
+return list.sort((a,b)=>(a[0]||"99").localeCompare(b[0]||"99"))}
+const kindName=k=>k==="E"?"Estudo":"Tarefa";
+let opener=null;
+function openItem(d,[time,k,a,title],button){const m=d.getMonth(),[meta,plano,x,y]=PLAN[m][3][a].split("|");opener=button;
+$("#popTitle").textContent=title;
+$("#popBody").replaceChildren(el("p",{},`${br(d)}/2027 · ${time||"Sem horário definido"} · ${AREAS[a][0]}`),el("span",{class:"kind"+(k==="E"?" estudo":"")},kindName(k)),
+el("dl",{},el("dt",{},"Meta"),el("dd",{},meta),el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano),el("dt",{},"Ações"),el("dd",{},list([x,y]))));
+$("#pop").showModal();$("#pop").scrollTop=0}
+$("#popClose").onclick=()=>$("#pop").close();
+$("#pop").addEventListener("close",()=>opener&&opener.focus());
+function dayList(d){return el("ol",{class:"items"},...itemsOf(d).map(it=>{const[time,k,a,title]=it,b=el("button",{class:"item"+(k==="E"?" estudo":""),"aria-haspopup":"dialog",onclick:()=>openItem(d,it,b)},el("b",{},time||"Sem horário"),el("span",{class:"kind"},kindName(k)),el("span",{},title),el("small",{class:"mu"},AREAS[a][0]+" · "+PLAN[d.getMonth()][3][a].split("|")[0]));return el("li",{},b)}))}
+
 /* Calendário */
 function marksOf(d){const m=d.getMonth(),out=[];if(d.getDay()===0)out.push("Planejar a semana");if(d.getDate()===1)out.push("Início: "+PLAN[m][0]);
 if(d.getDate()===lastDay(m).getDate()){out.push("Fechamento e revisão de "+MONTHS[m]);if(m===2)out.push("Revisão da Fundação");if(m===7)out.push("Marcos da Expansão");if(m===11)out.push("Revisão da Consolidação e do ano")}return out}
@@ -325,9 +366,9 @@ let cm=month,cd=today.getFullYear()===2027?today.getDate():1;
 function renderCal(){$("#calMonth").value=cm;const cal=$("#cal");cal.replaceChildren(...["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>el("b",{},x)));
 for(let i=0;i<(new Date(2027,cm,1).getDay()+6)%7;i++)cal.append(el("span"));
 for(let n=1;n<=lastDay(cm).getDate();n++){const d=new Date(2027,cm,n),mk=marksOf(d),big=mk.some(t=>!t.startsWith("Planejar"));
-cal.append(el("button",{class:big?"mark":d.getDay()===0?"sun":"","aria-pressed":n===cd,"aria-label":`${br(d)}${mk.length?": "+mk.join(", "):""}`,onclick:()=>{cd=n;renderCal();cal.querySelectorAll("button")[n-1].focus()}},String(n)+(big?" ★":"")))}
+cal.append(el("button",{class:big?"mark":d.getDay()===0?"sun":"","aria-pressed":n===cd,"aria-label":`${br(d)}${mk.length?": "+mk.join(", "):""}`,onclick:()=>{cd=n;renderCal();cal.querySelectorAll("button")[n-1].focus({preventScroll:true});$("#day").scrollIntoView({block:"start"})}},String(n)+(big?" ★":"")))}
 const d=new Date(2027,cm,cd),note=el("textarea",{"aria-label":"Agenda do dia "+br(d)});note.value=S[`day${cm}-${cd}`]||"";note.addEventListener("input",()=>save(`day${cm}-${cd}`,note.value));
-$("#day").replaceChildren(el("h3",{},br(d)+"/2027"),list(marksOf(d).concat("Âncoras: 5:30 · telas off 21h · sono 21:30")),note)}
+$("#day").replaceChildren(el("h3",{},br(d)+"/2027"),list(marksOf(d)),dayList(d),el("h4",{},"Anotações do dia"),note)}
 const setCal=m=>{cm=(m+12)%12;cd=1;renderCal()};
 $("#prev").onclick=()=>setCal(cm-1);$("#next").onclick=()=>setCal(cm+1);$("#calMonth").onchange=e=>setCal(+e.target.value);
 for(const s of["#calMonth","#indMonth"])MONTHS.forEach((n,i)=>$(s).append(el("option",{value:i},n)));
