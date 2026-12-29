@@ -1,114 +1,364 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa Mental 2027 — Evoluir de dentro pra fora</title>
-<meta name="description" content="Mapa mental radial de 2027: fases, meses, semana, agenda-calendário e revisão.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a16">
+<title>2027 — Evoluir de dentro pra fora</title>
 <style>
-:root{--bg:#050a16;--panel:rgba(10,25,47,.82);--panel2:rgba(16,42,72,.72);--cyan:#38e1ff;--cyan2:#7df3ff;--line:rgba(56,225,255,.45);--text:#eaf8ff;--muted:#9fc3d9;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5;background:radial-gradient(900px 500px at 50% -10%,rgba(56,225,255,.20),transparent 60%),linear-gradient(rgba(56,225,255,.045) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(56,225,255,.045) 1px,transparent 1px) 0 0/34px 100%,var(--bg);overflow-x:hidden}
-main{width:min(1120px,100%);margin:0 auto;padding:20px 14px 48px}
-.window{background:var(--panel);border:1px solid var(--line);box-shadow:0 0 34px rgba(56,225,255,.16),inset 0 0 60px rgba(56,225,255,.05);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);padding:22px}
-.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-size:.72rem;font-weight:700}h1{margin:.25rem 0;font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;text-shadow:0 0 18px rgba(56,225,255,.55)}h2{color:var(--cyan2)}h3{margin:.2rem 0 .5rem}.sub{color:var(--muted);max-width:70ch}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);margin:18px 0}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}.tab{flex:0 0 auto;border:1px solid var(--line);background:rgba(8,30,55,.85);color:var(--text);padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}.tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(56,225,255,.34),rgba(56,225,255,.12));box-shadow:0 0 18px rgba(56,225,255,.45)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.radial{position:relative;max-width:820px;margin:10px auto;aspect-ratio:1/.86}.radial svg{position:absolute;inset:0;width:100%;height:100%}.radial line{stroke:rgba(56,225,255,.55);stroke-width:.45}.radial circle.ring{fill:none;stroke:rgba(56,225,255,.18);stroke-width:.35}
-.center,.node{position:absolute;transform:translate(-50%,-50%);text-align:center;border:1px solid var(--cyan);background:radial-gradient(circle at 50% 35%,rgba(125,243,255,.30),rgba(7,28,52,.94) 68%);color:var(--text);box-shadow:0 0 24px rgba(56,225,255,.38);cursor:pointer;font:inherit}
-.center{left:50%;top:50%;width:190px;height:190px;border-radius:50%;padding:22px}.center b{display:block;font-size:2.6rem;line-height:1;color:#fff;text-shadow:0 0 16px var(--cyan)}.center span{color:var(--cyan2);font-size:.9rem}
-.node{width:168px;min-height:76px;padding:10px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.node b{display:block;color:#fff}.node small{color:var(--muted)}.node[aria-pressed="true"]{background:linear-gradient(180deg,rgba(56,225,255,.42),rgba(10,45,78,.95))}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.card{background:var(--panel2);border:1px solid rgba(56,225,255,.32);padding:16px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.tag{display:inline-block;border:1px solid var(--line);color:var(--cyan2);padding:2px 8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.muted{color:var(--muted)}ul{margin:.4rem 0;padding-left:1.15rem}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.kv div{border-top:1px solid var(--line);padding-top:8px}.kv b{color:var(--cyan);text-transform:uppercase;font-size:.78rem;letter-spacing:.12em}
-.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:rgba(8,30,55,.9);color:var(--text);padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.4;cursor:default}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.dow{text-align:center;color:var(--cyan);font-weight:700;font-size:.82rem}.day{min-height:58px;border:1px solid rgba(56,225,255,.22);background:rgba(7,24,45,.72);padding:6px}.day.empty{border:0;background:transparent}.day.mark{border-color:var(--gold)}.day small{display:block;color:var(--gold);font-size:.68rem;line-height:1.25}
-label.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(56,225,255,.16);cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#12b8d8;flex:0 0 auto}textarea{width:100%;min-height:120px;background:rgba(4,16,32,.9);border:1px solid var(--line);color:var(--text);padding:12px;font:inherit}progress{width:100%;height:18px;accent-color:#12b8d8}footer{text-align:center;color:var(--muted);padding:18px;font-size:.9rem}
-@media(max-width:680px){.window{padding:16px 12px}.radial{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.radial svg{display:none}.center,.node{position:static;transform:none;width:auto;height:auto;min-height:96px}.center{grid-column:1/-1;border-radius:14px}.day{min-height:46px;padding:4px;font-size:.9rem}.day small{font-size:.58rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Layouts unificados no mobile: Solo Leveling + mapa radial MindNode + agenda */ @media(max-width:680px){main{padding:12px 8px 32px}.window{padding:16px 12px}.eyebrow{letter-spacing:.14em}h1{font-size:1.85rem}.tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.tab{padding:10px 4px;font-size:.9rem}.tab:nth-child(4){grid-column:span 2}.radial{aspect-ratio:1/1.22;display:block;margin:4px auto}.radial svg{display:block}.center,.node{position:absolute;transform:translate(-50%,-50%)}.center{width:112px;height:112px;padding:12px;border-radius:50%}.center b{font-size:.92rem}.center small{font-size:.68rem}.node{width:31%;min-height:62px;padding:7px 5px;font-size:.78rem}.node small{font-size:.66rem}.node:nth-of-type(2),.node:nth-of-type(3){top:12%!important}.node:nth-of-type(8){top:89%!important}.calhead .btn{flex:1}.calhead h3{order:-1;width:100%;text-align:center;margin:.2em 0}.cal{gap:3px}.day{min-height:48px;padding:4px 2px;overflow-wrap:anywhere}.day small{font-size:.55rem}.card,.tag{overflow-wrap:anywhere}} </style>
-</style></head>
+:root{--bg:#050a16;--panel:#0a1730;--cy:#38e1ff;--tx:#e8f7ff;--mu:#a9c4dc;--line:#38e1ff55}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--tx);font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;background:var(--bg) linear-gradient(#38e1ff0d 1px,transparent 1px) 0 0/32px 32px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#38e1ff0d 1px,transparent 1px) 0 0/32px 32px;z-index:-1}
+.wrap{max-width:1080px;margin:auto;padding:16px}
+h1,h2,h3,h4{line-height:1.25;margin:.2em 0 .5em}
+h1{font-size:clamp(1.5rem,6vw,2.6rem);text-shadow:0 0 14px #38e1ff99}
+h2{font-size:1.35rem;color:var(--cy)}
+p{margin:.4em 0}
+.tag{color:var(--cy);font:700 .75rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.mu{color:var(--mu)}
+.glow{filter:drop-shadow(0 0 6px #38e1ff40);margin:14px 0;min-width:0}
+.win{--c:14px;padding:1px;background:var(--ac,var(--cy));clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));height:100%}
+.win>div{background:linear-gradient(160deg,#0d2144f2,#07112af5);clip-path:inherit;padding:16px;height:100%}
+button,select,input,textarea,.btn{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px 12px;max-width:100%;min-height:42px}
+button,.btn{cursor:pointer}
+button:hover,.btn:hover{border-color:var(--cy)}
+button[aria-selected=true],button[aria-pressed=true]{background:var(--cy);color:#03101f;font-weight:700}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--cy);margin:2px 0 0}
+textarea{width:100%;min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 14px}
+.tabs{position:sticky;top:0;z-index:5;background:#050a16f2;padding:8px 0}
+.tabs button{flex:1 1 auto}
+progress{width:100%;height:10px;appearance:none;border:0;background:#132746}
+progress::-webkit-progress-bar{background:#132746}
+progress::-webkit-progress-value{background:var(--ac,var(--cy))}
+progress::-moz-progress-bar{background:var(--ac,var(--cy))}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+dl{margin:8px 0 0}dt{color:var(--ac,var(--cy));font-weight:700;font-size:.8rem;text-transform:uppercase}dd{margin:0 0 8px}
+ul{padding-left:20px;margin:.3em 0}
+.chip{display:inline-block;border:1px solid var(--ac,var(--line));color:var(--ac,var(--cy));padding:0 8px;font-size:.8rem;font-weight:700}
+#mapbox{position:relative;height:640px}
+#mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:132px;border:2px solid var(--ac,var(--cy));box-shadow:0 0 12px var(--ac,#38e1ff);font-weight:700}
+.node.core{width:190px;height:190px;border-radius:50%;left:50%;top:50%;display:grid;place-content:center;text-align:center;background:var(--panel)}
+.node[aria-expanded=true]{background:var(--ac);color:#03101f}
+@media(max-width:720px){
+#mapbox{height:auto;display:flex;flex-direction:column;gap:8px}
+#mapbox svg{display:none}
+.node,.node.core{position:static;transform:none;width:100%}
+.node.core{height:auto;border-radius:3px;padding:16px}
+}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal b{color:var(--cy);font-size:.75rem}
+.cal button{padding:2px;min-width:0;min-height:48px;font-size:.85rem}
+.cal .sun{border-color:#8ea2ff}
+.cal .mark{border:2px solid #ffd166;color:#ffd166;font-weight:700}
+.cal button[aria-pressed=true]{color:#03101f}
+input[type=number]{width:100%}
+.field{display:block;margin:6px 0}
+footer{text-align:center;color:var(--mu);padding:24px 0;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){
+.panel{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+html{scroll-behavior:smooth}
+}
+@media print{
+body{background:#fff;color:#000}body::before,.tabs,button,.btn,#p-mapa,#p-agenda{display:none!important}
+section.panel[hidden]{display:block!important}
+#p-mapa[hidden],#p-agenda[hidden]{display:none!important}
+.glow{filter:none}.win{clip-path:none;background:#777;height:auto}.win>div{background:#fff;clip-path:none}
+h1,h2,.tag,dt,.chip,.mu{color:#000;text-shadow:none}
+textarea,input,select{color:#000;background:#fff}
+}
+</style>
+</head>
 <body>
+<div class="wrap">
+<header class="glow"><div class="win"><div>
+<p class="tag">[ Sistema · Janela de status ]</p>
+<h1>2027 — Evoluir de dentro pra fora</h1>
+<p>Meta + Prazo + Plano + Ações</p>
+<p class="mu">Sem login. Sem backend. Sem desculpa.</p>
+<p>Progresso do ano: <b id="yearTxt"></b></p>
+<progress id="yearBar" max="100" value="0" aria-label="Progresso do ano"></progress>
+<p id="warn" role="alert" hidden>⚠ Este navegador não permitiu salvar. Use “Exportar” antes de sair.</p>
+</div></div></header>
+<noscript><p>Ative o JavaScript para usar o sistema.</p></noscript>
+<nav class="tabs row" role="tablist" aria-label="Seções"></nav>
 <main>
-<section class="window" aria-labelledby="titulo">
-<p class="eyebrow">[ Sistema · Janela de status ]</p>
-<h1 id="titulo">2027 — Evoluir de dentro pra fora</h1>
-<p class="sub">Mapa mental radial do ano: primeiro a base interna, depois a expansão. Cada frente segue <strong>Meta + Prazo + Plano + Ações</strong>.</p>
-<div class="rule" aria-hidden="true"></div>
-<nav class="tabs" role="tablist" aria-label="Seções do mapa 2027">
-<button class="tab" role="tab" id="tab-mapa" aria-controls="panel-mapa" aria-selected="true">Mapa</button>
-<button class="tab" role="tab" id="tab-meses" aria-controls="panel-meses" aria-selected="false" tabindex="-1">Meses</button>
-<button class="tab" role="tab" id="tab-semana" aria-controls="panel-semana" aria-selected="false" tabindex="-1">Semana</button>
-<button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" tabindex="-1">Agenda-Calendário</button>
-<button class="tab" role="tab" id="tab-revisao" aria-controls="panel-revisao" aria-selected="false" tabindex="-1">Revisão</button>
-</nav>
-<section role="tabpanel" id="panel-mapa" aria-labelledby="tab-mapa" tabindex="0">
-<h2>Mapa mental radial</h2><p class="muted">Toque em um nó para ver Meta, Prazo, Plano e Ações.</p>
-<div class="radial" id="radial">
-<svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="50" cy="43" r="30"></circle><line x1="50" y1="43" x2="18" y2="14"></line><line x1="50" y1="43" x2="50" y2="9"></line><line x1="50" y1="43" x2="82" y2="14"></line><line x1="50" y1="43" x2="84" y2="68"></line><line x1="50" y1="43" x2="50" y2="78"></line><line x1="50" y1="43" x2="16" y2="68"></line></svg>
-<button class="center" type="button" data-node="centro"><b>2027</b><span>evoluir de dentro<br>pra fora</span></button>
-</div>
-<article class="card" id="detalhe" aria-live="polite"></article>
+<section class="panel" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa">
+<h2>Mapa mental</h2><p class="mu">Escolha um ramo para expandir.</p>
+<div id="mapbox"></div><div id="branch" aria-live="polite"></div><div class="grid" id="phases"></div>
 </section>
-<section role="tabpanel" id="panel-meses" aria-labelledby="tab-meses" tabindex="0" hidden><h2>Meses por fase</h2><div class="grid" id="meses"></div></section>
-<section role="tabpanel" id="panel-semana" aria-labelledby="tab-semana" tabindex="0" hidden>
-<h2>Semana · segunda a domingo</h2>
-<p class="sub">Âncoras diárias: <strong>acordar às 5:30</strong> e <strong>telas até às 21h</strong>.</p>
-<div class="grid" id="semana"></div>
-<article class="card" style="margin-top:14px"><span class="tag">Aguardando</span><h3>EQI — aguardando detalhes</h3><p>Sem horário definido por enquanto. Quando os detalhes chegarem, encaixar na semana sem quebrar as âncoras de 5:30 e 21h.</p></article>
+<section class="panel" role="tabpanel" id="p-meses" aria-labelledby="t-meses" hidden>
+<h2>Meses</h2><div class="row" id="monthBtns" role="group" aria-label="Escolher mês"></div><div id="month"></div>
+<div class="glow"><div class="win"><div><h3>Progresso por área no ano</h3><div class="grid" id="areaProg"></div></div></div></div>
 </section>
-<section role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0" hidden>
-<h2>Agenda-Calendário 2027</h2>
-<div class="calhead"><button class="btn" type="button" id="prev">← Mês anterior</button><h3 id="calTitulo" aria-live="polite"></h3><button class="btn" type="button" id="next">Próximo mês →</button></div>
-<div class="calendar" id="calendario"></div>
-<p class="muted">Marcos: 31/03 fim da Fase 1 · 31/08 fim da Fase 2 · 31/12 fim da Fase 3. EQI: aguardando detalhes, sem data/horário inventados.</p>
+<section class="panel" role="tabpanel" id="p-semana" aria-labelledby="t-semana" hidden>
+<h2>Semana · segunda a domingo</h2><div class="grid" id="week"></div>
 </section>
-<section role="tabpanel" id="panel-revisao" aria-labelledby="tab-revisao" tabindex="0" hidden>
+<section class="panel" role="tabpanel" id="p-agenda" aria-labelledby="t-agenda" hidden>
+<h2>Agenda · Calendário 2027</h2>
+<div class="row"><button id="prev" aria-label="Mês anterior">←</button><select id="calMonth" aria-label="Mês"></select><button id="next" aria-label="Próximo mês">→</button></div>
+<div class="glow"><div class="win"><div><div class="cal" id="cal"></div><div id="day" aria-live="polite"></div></div></div></div>
+<div class="glow"><div class="win"><div><h3>Marcos do ano</h3><ul id="marks"></ul><p><b>EQI — aguardando detalhes</b> (sem data e sem horário definidos)</p></div></div></div>
+</section>
+<section class="panel" role="tabpanel" id="p-revisao" aria-labelledby="t-revisao" hidden>
 <h2>Revisão</h2>
-<div class="grid"><article class="card"><h3>Revisão semanal</h3><div id="checkSemanal"></div></article><article class="card"><h3>Revisão mensal</h3><div id="checkMensal"></div></article></div>
-<article class="card" style="margin-top:14px"><h3>Progresso da revisão</h3><progress id="progresso" value="0" max="100"></progress><p id="progressoTexto" class="muted"></p>
-<label for="notas"><strong>Notas da revisão</strong> <span class="muted">(salvas só neste navegador)</span></label>
-<textarea id="notas" placeholder="O que evoluiu por dentro? O que ajustar na próxima semana?"></textarea>
-<p><button class="btn" type="button" id="limpar">Limpar marcações e notas</button></p></article>
+<div class="grid" id="reviews"></div>
+<div class="glow"><div class="win"><div><h3>Indicadores do mês</h3><select id="indMonth" aria-label="Mês dos indicadores"></select><div class="grid" id="inds"></div><p id="balance"></p></div></div></div>
+<div class="glow"><div class="win"><div><h3>Seus dados</h3><p class="mu">Ficam só neste navegador.</p>
+<div class="row"><button id="print">Imprimir</button><button id="export">Exportar backup</button><label class="btn">Importar backup <input id="import" type="file" accept=".json,application/json"></label><button id="reset">Restaurar (zerar tudo)</button></div>
+<p id="msg" role="status"></p></div></div></div>
 </section>
-</section>
-<footer>Sistema 2027 · base interna primeiro, expansão depois.</footer>
 </main>
+<footer>Sistema 2027 · Evoluir de dentro pra fora · Que seja 1% todo dia.</footer>
+</div>
 <script>
 "use strict";
-const fases=[
-{nome:"Fase 1 · Fundação",periodo:"jan–mar",meta:"Construir a base interna: rotina, corpo e foco estáveis.",prazo:"31 de março de 2027",plano:"Âncoras diárias simples e repetíveis, sem excesso de frentes.",acoes:["Acordar às 5:30 todos os dias","Telas até às 21h","Revisão semanal curta","Registrar o que funcionou"]},
-{nome:"Fase 2 · Expansão",periodo:"abr–ago",meta:"Expandir a partir da base: aprofundar projetos e capacidade.",prazo:"31 de agosto de 2027",plano:"Aumentar carga só onde a base aguentar, com revisão mensal.",acoes:["Blocos de foco maiores","Revisão mensal de metas","Ajustar plano sem abandonar âncoras","EQI: encaixar quando houver detalhes"]},
-{nome:"Fase 3 · Consolidação",periodo:"set–dez",meta:"Consolidar resultados e fechar o ano com clareza.",prazo:"31 de dezembro de 2027",plano:"Colher, organizar e preparar o próximo ciclo.",acoes:["Revisar metas do ano","Fechar pendências","Celebrar progresso","Planejar o ciclo seguinte"]}];
-const nos=[
-{id:"centro",titulo:"2027 · Centro",sub:"de dentro pra fora",meta:"Evoluir de dentro pra fora durante 2027.",prazo:"31 de dezembro de 2027",plano:"Fundação (jan–mar) → Expansão (abr–ago) → Consolidação (set–dez).",acoes:["Proteger as âncoras 5:30 e 21h","Revisar toda semana","Ajustar o plano, não a direção"]},
-{id:"f1",titulo:"Fase 1",sub:"jan–mar · Fundação",x:18,y:16,meta:fases[0].meta,prazo:fases[0].prazo,plano:fases[0].plano,acoes:fases[0].acoes},
-{id:"f2",titulo:"Fase 2",sub:"abr–ago · Expansão",x:50,y:10,meta:fases[1].meta,prazo:fases[1].prazo,plano:fases[1].plano,acoes:fases[1].acoes},
-{id:"f3",titulo:"Fase 3",sub:"set–dez · Consolidação",x:82,y:16,meta:fases[2].meta,prazo:fases[2].prazo,plano:fases[2].plano,acoes:fases[2].acoes},
-{id:"semana",titulo:"Semana",sub:"seg–dom · 5:30 → 21h",x:84,y:79,meta:"Semana repetível de segunda a domingo.",prazo:"Toda semana",plano:"Âncoras fixas nas pontas do dia e blocos flexíveis no meio.",acoes:["5:30 acordar","Bloco principal de foco","21h encerrar telas"]},
-{id:"revisao",titulo:"Revisão",sub:"semanal + mensal",x:50,y:91,meta:"Enxergar progresso e corrigir a rota cedo.",prazo:"Semanal e mensal",plano:"Checklists curtos e notas honestas.",acoes:["Revisar a semana","Revisar o mês","Definir o próximo passo"]},
-{id:"eqi",titulo:"EQI",sub:"aguardando detalhes",x:16,y:79,meta:"EQI — aguardando detalhes.",prazo:"A definir quando houver detalhes",plano:"Não inventar horário: aguardar informações e só então encaixar na agenda.",acoes:["Aguardar detalhes","Encaixar sem quebrar 5:30/21h","Atualizar mapa e agenda"]}];
-const radial=document.getElementById("radial"),detalhe=document.getElementById("detalhe");
-function mostrarNo(no){document.querySelectorAll("[data-node]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.node===no.id)));detalhe.innerHTML="<span class='tag'>"+no.sub+"</span><h3>"+no.titulo+"</h3><div class='kv'><div><b>Meta</b><p>"+no.meta+"</p></div><div><b>Prazo</b><p>"+no.prazo+"</p></div><div><b>Plano</b><p>"+no.plano+"</p></div><div><b>Ações</b><ul>"+no.acoes.map(a=>"<li>"+a+"</li>").join("")+"</ul></div></div>";}
-nos.slice(1).forEach(no=>{const b=document.createElement("button");b.type="button";b.className="node";b.dataset.node=no.id;b.style.left=no.x+"%";b.style.top=no.y+"%";b.setAttribute("aria-pressed","false");b.innerHTML="<b>"+no.titulo+"</b><small>"+no.sub+"</small>";b.addEventListener("click",()=>mostrarNo(no));radial.appendChild(b);});
-document.querySelector("[data-node='centro']").addEventListener("click",()=>mostrarNo(nos[0]));mostrarNo(nos[0]);
-const tabs=[...document.querySelectorAll("[role='tab']")];
-function ativar(tab,foco){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;});if(foco)tab.focus();}
-tabs.forEach((tab,i)=>{tab.addEventListener("click",()=>ativar(tab,false));tab.addEventListener("keydown",e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;if(e.key==="Home")j=0;if(e.key==="End")j=tabs.length-1;if(j!==null){e.preventDefault();ativar(tabs[j],true);}});});
-const mesesNomes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-document.getElementById("meses").innerHTML=mesesNomes.map((m,i)=>{const f=i<3?fases[0]:i<8?fases[1]:fases[2];return "<article class='card'><span class='tag'>"+f.nome+" · "+f.periodo+"</span><h3>"+m+" 2027</h3><p><strong>Meta:</strong> "+f.meta+"</p><p><strong>Prazo:</strong> fim de "+m.toLowerCase()+" (fase até "+f.prazo+")</p><p><strong>Plano:</strong> "+f.plano+"</p><p><strong>Ações:</strong></p><ul>"+f.acoes.map(a=>"<li>"+a+"</li>").join("")+"</ul></article>";}).join("");
-const dias=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-document.getElementById("semana").innerHTML=dias.map((d,i)=>"<article class='card'><span class='tag'>"+d+"</span><h3>"+(i<5?"Dia de construção":i===5?"Dia leve / organização":"Descanso + revisão")+"</h3><ul><li><strong>5:30</strong> — acordar e começar o dia</li><li>Bloco principal: prioridade do dia</li><li>Corpo e mente: movimento e pausa</li>"+(i===6?"<li>Revisão semanal</li>":"")+"<li><strong>21h</strong> — encerrar telas</li></ul></article>").join("");
-let mesAtual=new Date().getFullYear()===2027?new Date().getMonth():0;
-const marcos={"2-31":"Fim da Fase 1","7-31":"Fim da Fase 2","11-31":"Fim da Fase 3"};
-function calendario(){const cal=document.getElementById("calendario");document.getElementById("calTitulo").textContent=mesesNomes[mesAtual]+" de 2027";const primeiro=new Date(2027,mesAtual,1);const inicio=(primeiro.getDay()+6)%7;const total=new Date(2027,mesAtual+1,0).getDate();let html=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>"<div class='dow'>"+d+"</div>").join("");for(let i=0;i<inicio;i++)html+="<div class='day empty'></div>";for(let d=1;d<=total;d++){const marco=marcos[mesAtual+"-"+d];html+="<div class='day"+(marco?" mark":"")+"'>"+d+(marco?"<small>"+marco+"</small>":"")+"</div>";}cal.innerHTML=html;document.getElementById("prev").disabled=mesAtual===0;document.getElementById("next").disabled=mesAtual===11;}
-document.getElementById("prev").addEventListener("click",()=>{if(mesAtual>0){mesAtual--;calendario();}});
-document.getElementById("next").addEventListener("click",()=>{if(mesAtual<11){mesAtual++;calendario();}});calendario();
-const checks={semanal:["Âncora 5:30 cumprida na maioria dos dias","Telas encerradas às 21h","Prioridade da semana avançou","Próximo passo definido"],mensal:["Meta do mês revisada","Prazo da fase conferido","Plano ajustado se necessário","Ações do próximo mês listadas"]};
-function montarChecks(id,lista,chave){document.getElementById(id).innerHTML=lista.map((t,i)=>"<label class='check'><input type='checkbox' data-check='"+chave+"-"+i+"'><span>"+t+"</span></label>").join("");}
-montarChecks("checkSemanal",checks.semanal,"s");montarChecks("checkMensal",checks.mensal,"m");
-const notas=document.getElementById("notas");
-function progresso(){const todos=[...document.querySelectorAll("[data-check]")];const feitos=todos.filter(c=>c.checked).length;const pct=todos.length?Math.round(feitos/todos.length*100):0;document.getElementById("progresso").value=pct;document.getElementById("progressoTexto").textContent=feitos+" de "+todos.length+" itens marcados ("+pct+"%).";}
-function salvar(){try{const estado={};document.querySelectorAll("[data-check]").forEach(c=>estado[c.dataset.check]=c.checked);localStorage.setItem("mapa2027",JSON.stringify({estado:estado,notas:notas.value}));}catch(e){}progresso();}
-try{const salvo=JSON.parse(localStorage.getItem("mapa2027")||"null");if(salvo){document.querySelectorAll("[data-check]").forEach(c=>c.checked=Boolean(salvo.estado&&salvo.estado[c.dataset.check]));notas.value=salvo.notas||"";}}catch(e){}
-document.querySelectorAll("[data-check]").forEach(c=>c.addEventListener("change",salvar));notas.addEventListener("input",salvar);progresso();
-document.getElementById("limpar").addEventListener("click",()=>{document.querySelectorAll("[data-check]").forEach(c=>c.checked=false);notas.value="";try{localStorage.removeItem("mapa2027");}catch(e){}progresso();});
+const AREAS=[["Fé","#c9a7ff"],["Saúde","#5dffa9"],["Sono","#8ea2ff"],["EQI","#ff8fc7"],["Finanças","#ffd166"],["ADM","#38e1ff"],["Inglês","#ff9f68"],["Família","#ff8585"],["Aparência","#f2a6ff"],["Lazer","#b7f264"],["IA","#66f0dc"]];
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const PHASES=[["Fundação","Jan–Mar",0,2,"Revisão em 31/03"],["Expansão","Abr–Ago",3,7,"Marcos em 31/08"],["Consolidação","Set–Dez",8,11,"Revisão em 31/12"]];
+/* Cada mês: [tema, objetivo, prioridades, 11 metas na ordem de AREAS]. Meta: "meta|plano|ação|ação" */
+const PLAN=[
+["Ligar o sistema","Instalar as âncoras do dia com o mínimo viável.","Acordar 5:30 · telas off 21h · registrar",[
+"Criar um momento diário de fé|Começar com 10 minutos após acordar|Escolher a leitura do mês|Anotar uma gratidão por dia",
+"Iniciar o treino 3x por semana|Sessões curtas e leves|Escolher os dias fixos|Agendar uma avaliação de saúde",
+"Acordar 5:30 com sono 21:30–5:30|Antecipar o horário aos poucos|Programar alarme longe da cama|Desligar telas às 21h",
+"Abrir o registro diário de EQI|Uma linha por dia, sem perfeccionismo|Definir onde registrar|Anotar os detalhes que faltam sobre o EQI",
+"Mapear para onde vai o dinheiro|Registrar tudo por 30 dias|Anotar cada gasto|Separar fixos e variáveis",
+"Ter uma única lista de tarefas|Centralizar e revisar no domingo|Reunir pendências soltas|Definir 3 prioridades por semana",
+"Praticar inglês todo dia|15 minutos no mesmo bloco|Fazer um teste de nível inicial|Criar lista de palavras",
+"Reservar presença sem telas|Um encontro semanal marcado|Guardar o celular na refeição|Listar datas importantes",
+"Montar um cuidado básico diário|Rotina simples de manhã e noite|Definir higiene e pele|Separar a roupa na véspera",
+"Proteger um bloco de descanso|Uma atividade prazerosa por semana|Listar 10 opções|Marcar a primeira",
+"Usar IA em uma tarefa real|Testar em algo pequeno e sem dados sensíveis|Escolher a tarefa|Salvar o melhor pedido"]],
+["Constância","Repetir as âncoras e remover o que atrapalha.","Sono · treino · orçamento",[
+"Ler um texto de fé em sequência|Seguir um plano de 28 dias|Marcar o trecho do dia|Partilhar um aprendizado",
+"Acrescentar caminhada à semana|Duas caminhadas além do treino|Preparar o tênis|Beber água ao longo do dia",
+"Criar um ritual de desaceleração|30 minutos antes de dormir|Diminuir as luzes|Deixar o celular fora do quarto",
+"Identificar padrões no registro|Revisar o EQI a cada domingo|Marcar o que se repetiu|Escolher um ajuste",
+"Montar o primeiro orçamento|Definir teto por categoria|Cortar uma assinatura sem uso|Conferir o teto semanalmente",
+"Organizar documentos e arquivos|Uma pasta por assunto|Padronizar nomes|Agendar vencimentos",
+"Ouvir inglês com atenção ativa|Áudios curtos repetidos|Anotar 5 expressões|Repetir em voz alta",
+"Ter conversas sem pressa|Uma pergunta aberta por semana|Ligar para um parente|Ouvir sem interromper",
+"Revisar o guarda-roupa|Ficar com o que serve e usa|Separar doações|Listar o que falta",
+"Retomar um hobby|Duas sessões no mês|Separar o material|Praticar sem cobrar resultado",
+"Criar modelos de pedidos|Guardar o que funciona|Escrever 3 modelos|Conferir sempre as respostas"]],
+["Base firme","Fechar o trimestre com rotina estável.","Revisão 31/03 · reserva · fala",[
+"Servir alguém por convicção|Um gesto concreto no mês|Escolher a ação|Registrar o que mudou em você",
+"Progredir carga ou volume no treino|Aumentar pouco e registrar|Anotar cada sessão|Manter um dia de recuperação",
+"Manter o horário nos fins de semana|Variar no máximo 1 hora|Registrar hora de deitar|Ajustar o ambiente do quarto",
+"Fazer a síntese de 90 dias|Comparar janeiro, fevereiro e março|Listar 3 gatilhos|Definir 1 prática para abril",
+"Iniciar a reserva de emergência|Separar no dia em que o dinheiro entra|Definir a meta em meses de custo|Fazer o primeiro aporte",
+"Documentar as rotinas repetidas|Checklist para cada uma|Escolher 3 processos|Testar o passo a passo",
+"Gravar uma fala de 1 minuto|Comparar com o nível de janeiro|Gravar e ouvir|Corrigir 3 erros",
+"Criar um ritual familiar mensal|Combinar juntos a data|Propor duas ideias|Realizar a primeira",
+"Cuidar da postura|Pausas e exercícios simples|Ajustar a tela à altura dos olhos|Alongar após o treino",
+"Planejar um passeio de um dia|Escolher algo de baixo custo|Definir a data|Ir sem olhar trabalho",
+"Entender os limites da IA|Testar erros e checar fontes|Criar regra de privacidade|Validar um resultado manualmente"]],
+["Expandir","Subir um degrau em estudo e trabalho.","Conversação · processos · força",[
+"Aprofundar um tema de fé|Estudar um assunto por 4 semanas|Escolher o tema|Escrever um resumo",
+"Definir um plano de treino por ciclo|Oito semanas com registro|Rever exercícios|Buscar orientação profissional se precisar",
+"Medir a qualidade do sono|Nota de 1 a 5 ao acordar|Anotar despertares|Cortar o que piora a nota",
+"Aplicar uma prática em situações reais|Escolher um contexto por semana|Planejar a resposta antes|Registrar o resultado",
+"Revisar dívidas e juros|Priorizar os mais caros|Listar saldos e taxas|Traçar ordem de quitação",
+"Planejar o trimestre em entregas|Dividir em marcos quinzenais|Escolher 3 resultados|Bloquear tempo de foco",
+"Conversar em inglês toda semana|Parceiro, aula ou assistente de voz|Agendar 4 conversas|Preparar tópicos",
+"Aprender algo junto|Atividade nova em dupla ou grupo|Escolher a atividade|Praticar duas vezes",
+"Melhorar o corte e o acabamento|Padrão que dê para manter|Marcar o horário|Registrar o que agradou",
+"Explorar um lugar novo|Um bairro, parque ou museu|Pesquisar opções|Convidar alguém",
+"Automatizar uma tarefa semanal|Passo a passo com revisão humana|Desenhar o fluxo|Medir o tempo poupado"]],
+["Profundidade","Trocar quantidade por qualidade.","Foco · leitura · vínculos",[
+"Praticar um período de silêncio|Cinco minutos após a leitura|Sentar sem tela|Anotar o que surgiu",
+"Organizar a alimentação da semana|Planejar no domingo|Montar a lista de compras|Preparar duas opções práticas",
+"Proteger o sono em dias cheios|Regra para compromissos noturnos|Definir horário de saída|Remarcar o que invade o sono",
+"Pedir um retorno sincero|Perguntar a duas pessoas de confiança|Formular a pergunta|Ouvir sem se defender",
+"Definir objetivos financeiros|Curto, médio e longo prazo|Dar nome e prazo a cada um|Calcular o aporte necessário",
+"Eliminar uma fonte de retrabalho|Achar a causa e padronizar|Escolher o problema|Criar um modelo",
+"Ler em inglês|Um texto curto por dia útil|Escolher o material|Resumir em 3 frases",
+"Cultivar gratidão expressa|Um agradecimento específico por semana|Escrever uma mensagem|Entregar pessoalmente quando der",
+"Atualizar peças essenciais|Comprar só o que falta, no orçamento|Rever a lista de março|Montar 5 combinações",
+"Ter um dia leve sem agenda|Reservar com antecedência|Bloquear no calendário|Recusar encaixes",
+"Usar IA para estudar|Pedir perguntas e explicações|Criar um quiz|Conferir em fonte confiável"]],
+["Meio do caminho","Medir o ano até aqui e corrigir a rota.","Balanço · energia · ajustes",[
+"Revisar o semestre com gratidão|Reler anotações desde janeiro|Listar aprendizados|Definir intenção para julho",
+"Fazer o balanço físico semestral|Comparar registros de treino|Rever exames com profissional|Definir um alvo de desempenho",
+"Ajustar a rotina ao frio|Preparar quarto e manhã|Separar agasalho na véspera|Buscar luz natural cedo",
+"Comparar o EQI com março|Procurar avanços e recaídas de hábito|Reler os registros|Trocar a prática que não ajudou",
+"Conferir o orçamento semestral|Real contra planejado|Somar por categoria|Reajustar os tetos",
+"Fazer limpeza de pendências|Concluir, delegar ou descartar|Zerar a caixa de entrada|Arquivar o que terminou",
+"Repetir o teste de nível|Comparar com janeiro|Fazer o teste|Escolher o foco do semestre",
+"Ouvir a família sobre o semestre|Conversa franca e calma|Perguntar o que manter|Combinar um ajuste",
+"Cuidar do sorriso e da saúde bucal|Consulta e rotina diária|Agendar dentista|Usar fio dental",
+"Celebrar o semestre|Comemoração simples|Escolher a forma|Convidar quem apoiou",
+"Fazer inventário dos usos de IA|Manter o que poupa tempo|Listar fluxos|Aposentar os inúteis"]],
+["Renovação","Recarregar sem perder as âncoras.","Lazer · movimento · criatividade",[
+"Levar a fé para fora de casa|Participar de um encontro ou grupo|Encontrar uma opção|Comparecer",
+"Experimentar uma nova modalidade|Uma aula sem abandonar o treino|Escolher o esporte|Avaliar se quer continuar",
+"Manter o sono em viagens e folgas|Levar o ritual junto|Definir o mínimo inegociável|Voltar ao horário em 1 dia",
+"Cultivar um estado de calma|Escolher uma técnica de pausa|Respirar antes de responder|Registrar quando usou",
+"Pesquisar antes de investir|Alinhar prazo, risco e liquidez|Estudar um conceito por semana|Escrever suas regras",
+"Testar a rotina sem improviso|Preparar coberturas e respostas padrão|Antecipar prazos|Deixar instruções escritas",
+"Consumir lazer em inglês|Filmes, podcasts ou jogos|Usar legenda em inglês|Anotar expressões",
+"Viver uma experiência marcante|Passeio planejado em conjunto|Definir orçamento|Guardar uma foto ou relato",
+"Priorizar proteção e conforto|Cuidado adequado ao clima|Usar protetor solar|Cuidar de mãos e lábios",
+"Desconectar por um dia inteiro|Avisar e desligar notificações|Escolher o dia|Fazer algo ao ar livre",
+"Criar um projeto pessoal com IA|Algo pequeno e divertido|Definir o resultado|Publicar ou mostrar"]],
+["Marco de agosto","Entregar os resultados da expansão.","Marcos 31/08 · entregas · fala",[
+"Ensinar o que aprendeu|Explicar um tema a alguém|Preparar 3 ideias|Ouvir as perguntas",
+"Cumprir um desafio de condicionamento|Alvo definido em junho|Fazer o teste|Registrar o resultado",
+"Somar 4 semanas regulares de sono|Acompanhar no calendário|Marcar noites cumpridas|Corrigir o dia mais frágil",
+"Resolver um conflito pendente|Conversa preparada e respeitosa|Separar fato de interpretação|Combinar o próximo passo",
+"Alcançar o marco da reserva|Comparar com o alvo de março|Conferir o saldo|Recalcular o ritmo",
+"Fechar os marcos de expansão|Revisar cada entrega|Listar feitos e não feitos|Decidir o que sai do plano",
+"Apresentar um tema em 3 minutos|Ensaiar e gravar|Montar o roteiro|Apresentar a alguém",
+"Assumir um cuidado da casa ou família|Responsabilidade fixa|Combinar qual|Cumprir sem lembrete",
+"Avaliar a imagem pessoal|Foto e nota comparativa|Rever o que funciona|Simplificar a rotina",
+"Terminar um livro, jogo ou projeto|Escolher um e concluir|Definir o objeto|Reservar 3 blocos",
+"Medir o ganho real da IA|Tempo e qualidade antes e depois|Comparar 3 tarefas|Documentar o melhor fluxo"]],
+["Consolidar","Simplificar e manter só o que funciona.","Essencial · consistência · foco",[
+"Escrever seus princípios|Uma página com o que guia você|Rascunhar 5 frases|Revisar na última semana",
+"Montar o treino sustentável|Versão completa e versão mínima|Definir o plano de 20 minutos|Usar nos dias difíceis",
+"Criar um plano de recuperação do sono|O que fazer após uma noite ruim|Evitar compensar dormindo tarde|Retomar 21:30",
+"Escrever um manual pessoal|Gatilhos, sinais e respostas|Reunir as práticas úteis|Deixar em local visível",
+"Organizar aportes recorrentes|Regra fixa após cada recebimento|Definir a ordem dos destinos|Conferir execução",
+"Enxugar os processos|Remover passos sem valor|Rever checklists de março|Atualizar a versão",
+"Usar inglês em tarefa prática|Escrever e falar com propósito|Redigir um e-mail fictício|Simular uma reunião",
+"Registrar memórias da família|Fotos e histórias do ano|Organizar imagens|Perguntar uma história antiga",
+"Definir seu padrão de vestir|Combinações que poupam decisão|Fotografar os conjuntos|Deixar prontos na semana",
+"Manter um hobby semanal|Horário fixo e protegido|Agendar as 4 semanas|Evitar transformar em cobrança",
+"Criar uma biblioteca de fluxos|Pedidos revisados e exemplos|Organizar por área|Apagar dados sensíveis"]],
+["Contribuir","Transformar evolução pessoal em ajuda.","Generosidade · vínculos · exemplo",[
+"Praticar generosidade planejada|Tempo, atenção ou doação possível|Escolher a causa|Cumprir o compromisso",
+"Convidar alguém para se movimentar|Uma atividade em companhia|Fazer o convite|Repetir se fizer sentido",
+"Testar a manhã sem soneca|Levantar no primeiro alarme|Deixar água pronta|Abrir a janela ao levantar",
+"Praticar escuta nas conversas difíceis|Confirmar o que entendeu|Perguntar antes de aconselhar|Anotar a diferença",
+"Preparar os gastos de fim de ano|Separar valor antes das festas|Listar presentes e viagens|Definir um teto",
+"Antecipar o fechamento anual|Listar o que vence até dezembro|Distribuir nas semanas|Reservar folga",
+"Ajudar alguém com inglês|Ensinar uma expressão por semana|Escolher o conteúdo|Praticar juntos",
+"Escrever uma carta de reconhecimento|Citar momentos concretos|Rascunhar|Entregar",
+"Renovar a rotina de cuidados|Repor só o necessário|Conferir validades|Descartar o vencido",
+"Organizar um encontro|Simples e com pessoas queridas|Convidar|Dividir as tarefas",
+"Ensinar um uso responsável de IA|Mostrar limites e cuidados|Preparar um exemplo|Explicar a checagem"]],
+["Refinar","Preparar 2028 com os dados de 2027.","Retrospectiva · cortes · descanso",[
+"Fazer um balanço de valores|Comparar ações e princípios|Reler os princípios|Escolher um ajuste",
+"Planejar a saúde de 2028|Consultas, exames e treino|Listar pendências|Marcar datas",
+"Revisar o sono do ano|Identificar o que mais ajudou|Ver notas e anotações|Fixar 3 regras",
+"Fazer a retrospectiva do EQI|Do primeiro registro até hoje|Selecionar 5 aprendizados|Definir o foco futuro",
+"Simular o orçamento de 2028|Base no gasto real do ano|Projetar fixos|Definir metas de reserva",
+"Desenhar o plano anual|Poucas prioridades por trimestre|Escolher 3 temas|Definir como medir",
+"Fazer o teste final de nível|Comparar três medições|Repetir a gravação de março|Escolher a meta de 2028",
+"Planejar as festas em conjunto|Expectativas claras|Combinar datas e custos|Dividir responsabilidades",
+"Planejar o visual das festas|Usar o que já tem|Separar a roupa|Ajustar o que precisar",
+"Planejar o descanso de dezembro|Datas sem obrigações|Bloquear dias|Listar o que dá prazer",
+"Revisar privacidade e acessos|Limpar históricos e permissões|Conferir contas|Ativar proteção extra"]],
+["Concluir e celebrar","Encerrar o ciclo com verdade e gratidão.","Revisão 31/12 · família · descanso",[
+"Celebrar e agradecer o ano|Momento reservado de encerramento|Listar 12 gratidões|Definir uma intenção",
+"Manter o mínimo ativo nas festas|Treino curto e caminhada|Escolher os dias|Retomar sem culpa",
+"Chegar ao fim do ano descansado|Proteger noites entre festas|Limitar noites estendidas|Voltar ao horário no dia seguinte",
+"Escrever uma carta a si mesmo|O que mudou por dentro|Reconhecer esforços|Guardar para 2028",
+"Fechar o ano financeiro|Receita, gastos e reserva|Somar os indicadores|Registrar 3 decisões",
+"Encerrar e arquivar 2027|Nada solto para janeiro|Concluir ou reagendar|Exportar o backup",
+"Gravar a mensagem final em inglês|Contar o ano em 3 minutos|Preparar tópicos|Comparar com março",
+"Estar presente nas celebrações|Telas guardadas nos momentos juntos|Ajudar no preparo|Agradecer cada um",
+"Registrar o que manter em 2028|Poucos hábitos que valeram|Escolher 3|Deixar anotado",
+"Descansar de verdade|Dias sem produtividade|Desligar notificações|Aproveitar a companhia",
+"Definir o papel da IA em 2028|Onde usar e onde não usar|Escrever 3 regras|Guardar os melhores fluxos"]]];
+
+const KEY="sistema2027:v2",$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+let S={};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v&&typeof v==="object")S=v}catch(e){$("#warn").hidden=false}
+function save(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}}
+function el(tag,attrs,...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="style")n.style.cssText=v;else n.setAttribute(k,v)}n.append(...kids);return n}
+const win=(ac,...k)=>el("div",{class:"glow",style:ac?"--ac:"+ac:""},el("div",{class:"win"},el("div",{},...k)));
+const lastDay=m=>new Date(2027,m+1,0);
+const br=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1);
+const pct=ids=>ids.length?Math.round(ids.filter(i=>S[i]===true).length/ids.length*100):0;
+const monthIds=m=>AREAS.map((_,a)=>`g${m}-${a}`),areaIds=a=>MONTHS.map((_,m)=>`g${m}-${a}`);
+const bar=(label,ids)=>el("div",{},el("p",{},`${label}: ${pct(ids)}%`),el("progress",{max:100,value:pct(ids),"aria-label":label}));
+const list=items=>el("ul",{},...items.map(i=>el("li",{},i)));
+function check(key,label,after){const c=el("input",{type:"checkbox"});c.checked=S[key]===true;c.addEventListener("change",()=>{save(key,c.checked);after&&after()});return el("label",{class:"check"},c,el("span",{},label))}
+function goal(m,a,title){const[meta,plano,x,y]=PLAN[m][3][a].split("|");
+return win(AREAS[a][1],el("span",{class:"chip"},title||AREAS[a][0]),check(`g${m}-${a}`,meta,progress),
+el("dl",{},el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano),el("dt",{},"Ações"),el("dd",{},list([x,y]))))}
+function progress(){const all=MONTHS.flatMap((_,m)=>monthIds(m));$("#yearTxt").textContent=`${pct(all)}% · ${all.filter(i=>S[i]===true).length} de ${all.length} metas`;$("#yearBar").value=pct(all);
+$("#monthBar")?.replaceChildren(bar("Progresso de "+MONTHS[month],monthIds(month)));
+$("#areaProg").replaceChildren(...AREAS.map(([n,c],a)=>{const b=bar(n,areaIds(a));b.style.cssText="--ac:"+c;return b}))}
+
+/* Abas */
+const TABS=[["mapa","Mapa"],["meses","Meses"],["semana","Semana"],["agenda","Agenda-Calendário"],["revisao","Revisão"]];
+function openTab(i,focus){TABS.forEach(([id],j)=>{const t=$("#t-"+id);t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$("#p-"+id).hidden=i!==j});if(focus)$("#t-"+TABS[i][0]).focus()}
+TABS.forEach(([id,name],i)=>$(".tabs").append(el("button",{role:"tab",id:"t-"+id,"aria-controls":"p-"+id,onclick:()=>openTab(i),onkeydown:e=>{const n=TABS.length,to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(to!==undefined){e.preventDefault();openTab(to,true)}}},name)));
+
+/* Mapa radial */
+let branch=-1;
+function drawMap(){const box=$("#mapbox"),NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");box.append(svg,el("div",{class:"node core"},el("span",{class:"tag"},"Núcleo"),el("span",{},"2027"),el("span",{},"Evoluir de dentro pra fora")));
+AREAS.forEach(([n,c],a)=>{const g=2*Math.PI*a/AREAS.length-Math.PI/2,x=50+39*Math.cos(g),y=50+42*Math.sin(g),l=document.createElementNS(NS,"line");
+for(const[k,v]of Object.entries({x1:"50%",y1:"50%",x2:x+"%",y2:y+"%",stroke:c,"stroke-width":2,opacity:.7}))l.setAttribute(k,v);svg.append(l);
+box.append(el("button",{class:"node",style:`--ac:${c};left:${x}%;top:${y}%`,"aria-expanded":"false","aria-controls":"branch",onclick:()=>openBranch(a)},n))})}
+function openBranch(a){branch=branch===a?-1:a;document.querySelectorAll("#mapbox button").forEach((b,i)=>b.setAttribute("aria-expanded",i===branch));renderBranch();if(branch>=0)$("#branch").scrollIntoView({block:"nearest"})}
+function renderBranch(){const out=$("#branch");out.replaceChildren();if(branch<0)return;const g=el("div",{class:"grid"});MONTHS.forEach((n,m)=>g.append(goal(m,branch,n)));out.append(el("h3",{style:"color:"+AREAS[branch][1]},AREAS[branch][0]+" · 12 meses"),g)}
+PHASES.forEach(([n,range,a,b,mark])=>$("#phases").append(win("",el("p",{class:"tag"},range),el("h3",{},n),el("p",{},mark),list(PLAN.slice(a,b+1).map((p,i)=>MONTHS[a+i]+": "+p[0])))));
+
+/* Meses */
+const today=new Date();
+let month=today.getFullYear()===2027?today.getMonth():0;
+function renderMonth(){const[tema,obj,prio]=PLAN[month],phase=PHASES.find(p=>month>=p[2]&&month<=p[3]);
+document.querySelectorAll("#monthBtns button").forEach((b,i)=>b.setAttribute("aria-pressed",i===month));
+const g=el("div",{class:"grid"});AREAS.forEach((_,a)=>g.append(goal(month,a)));
+$("#month").replaceChildren(win("",el("p",{class:"tag"},`${phase[0]} · ${phase[1]}`),el("h3",{},`${MONTHS[month]} — ${tema}`),el("p",{},"Objetivo: "+obj),el("p",{},"Prioridades: "+prio),el("div",{id:"monthBar"})),g);progress()}
+MONTHS.forEach((n,i)=>$("#monthBtns").append(el("button",{"aria-label":n,onclick:()=>{month=i;renderMonth()}},n.slice(0,3))));
+
+/* Semana */
+const DAYS=[["Segunda","Treino","ADM: definir a primeira entrega","Inglês: vocabulário"],["Terça","Caminhada ou mobilidade","ADM: bloco de foco","Inglês: escuta"],["Quarta","Treino","ADM: pendências","Inglês: conversação"],["Quinta","Caminhada ou mobilidade","IA: aplicar em uma tarefa","Inglês: leitura"],["Sexta","Treino","ADM: fechar a semana","Inglês: revisão"],["Sábado","Movimento livre","Família e lazer","Inglês: série ou podcast"],["Domingo","Descanso ativo","Planejar a semana e revisar finanças","Inglês: leitura leve · Fé e família"]];
+DAYS.forEach(([d,move,focus,eng],i)=>$("#week").append(win("",el("h3",{},d),el("dl",{},
+el("dt",{},"5:30 · Acordar"),el("dd",{},"Fé · água · luz natural"),el("dt",{},"Manhã"),el("dd",{},move),el("dt",{},"Dia"),el("dd",{},focus),el("dt",{},"Fim do dia"),el("dd",{},eng+" · registro diário de EQI"),el("dt",{},"21:00 · Telas off"),el("dd",{},"Cuidados pessoais e desaceleração"),el("dt",{},"21:30–5:30 · Sono"),el("dd",{},i===6?"Semana planejada, dormir":"Dormir")))));
+
+/* Calendário */
+function marksOf(d){const m=d.getMonth(),out=[];if(d.getDay()===0)out.push("Planejar a semana");if(d.getDate()===1)out.push("Início: "+PLAN[m][0]);
+if(d.getDate()===lastDay(m).getDate()){out.push("Fechamento e revisão de "+MONTHS[m]);if(m===2)out.push("Revisão da Fundação");if(m===7)out.push("Marcos da Expansão");if(m===11)out.push("Revisão da Consolidação e do ano")}return out}
+let cm=month,cd=today.getFullYear()===2027?today.getDate():1;
+function renderCal(){$("#calMonth").value=cm;const cal=$("#cal");cal.replaceChildren(...["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>el("b",{},x)));
+for(let i=0;i<(new Date(2027,cm,1).getDay()+6)%7;i++)cal.append(el("span"));
+for(let n=1;n<=lastDay(cm).getDate();n++){const d=new Date(2027,cm,n),mk=marksOf(d),big=mk.some(t=>!t.startsWith("Planejar"));
+cal.append(el("button",{class:big?"mark":d.getDay()===0?"sun":"","aria-pressed":n===cd,"aria-label":`${br(d)}${mk.length?": "+mk.join(", "):""}`,onclick:()=>{cd=n;renderCal();cal.querySelectorAll("button")[n-1].focus()}},String(n)+(big?" ★":"")))}
+const d=new Date(2027,cm,cd),note=el("textarea",{"aria-label":"Agenda do dia "+br(d)});note.value=S[`day${cm}-${cd}`]||"";note.addEventListener("input",()=>save(`day${cm}-${cd}`,note.value));
+$("#day").replaceChildren(el("h3",{},br(d)+"/2027"),list(marksOf(d).concat("Âncoras: 5:30 · telas off 21h · sono 21:30")),note)}
+const setCal=m=>{cm=(m+12)%12;cd=1;renderCal()};
+$("#prev").onclick=()=>setCal(cm-1);$("#next").onclick=()=>setCal(cm+1);$("#calMonth").onchange=e=>setCal(+e.target.value);
+for(const s of["#calMonth","#indMonth"])MONTHS.forEach((n,i)=>$(s).append(el("option",{value:i},n)));
+MONTHS.forEach((n,m)=>$("#marks").append(el("li",{},`${br(lastDay(m))} — fechamento de ${n}${m===2?" + revisão da Fundação":m===7?" + marcos da Expansão":m===11?" + revisão final":""}`)));
+
+/* Revisão */
+const weeks=[];for(let i=0;i<53;i++){const a=new Date(2026,11,28+i*7),b=new Date(2026,11,28+i*7+6);weeks.push(`${br(a)} a ${br(b)}`)}
+const nowWeek=Math.min(52,Math.max(0,Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,11,28))/6048e5)));
+[["Semanal","w",weeks,nowWeek,["Planejei a semana no domingo","Mantive acordar 5:30 e telas off 21h","Cumpri os treinos","Pratiquei inglês","Registrei o EQI","Revisei ADM e gastos","Estive presente com a família"]],
+["Mensal","m",MONTHS,month,["Revisei as 11 áreas","Atualizei os indicadores","Celebrei um avanço","Escolhi um ajuste","Defini 3 prioridades do próximo mês"]],
+["Trimestral","q",["1º tri · Jan–Mar","2º tri · Abr–Jun","3º tri · Jul–Set","4º tri · Out–Dez"],Math.floor(month/3),["Comparei metas e resultados","Revisei finanças e reserva","Avaliei saúde e sono","Medi o inglês","Cortei o que não funciona","Replanejei o próximo ciclo"]]]
+.forEach(([name,p,periods,start,items])=>{const sel=el("select",{"aria-label":"Período da revisão "+name.toLowerCase()}),body=el("div");periods.forEach((t,i)=>sel.append(el("option",{value:i},t)));sel.value=start;
+function draw(){const k=p+sel.value,ids=items.map((_,i)=>`${k}-${i}`),prog=el("div"),up=()=>prog.replaceChildren(bar("Concluído",ids)),note=el("textarea",{"aria-label":`Anotações da revisão ${name.toLowerCase()}`,placeholder:"Anotações livres"});
+note.value=S[k+"-note"]||"";note.addEventListener("input",()=>save(k+"-note",note.value));up();body.replaceChildren(...items.map((t,i)=>check(ids[i],t,up)),prog,note)}
+sel.addEventListener("change",draw);draw();$("#reviews").append(win("",el("h3",{},name),sel,body))});
+
+/* Indicadores */
+const INDS=[["hab","Dias com âncoras cumpridas"],["rec","Receita (R$)"],["gas","Gastos (R$)"],["res","Reserva (R$)"],["ing","Inglês (horas)"],["tre","Treinos (sessões)"]];
+function renderInds(){const m=$("#indMonth").value,money=()=>{$("#balance").textContent="Saldo do mês (receita − gastos): "+((+S[`i${m}-rec`]||0)-(+S[`i${m}-gas`]||0)).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+$("#inds").replaceChildren(...INDS.map(([k,label])=>{const i=el("input",{type:"number",min:0,step:"any",inputmode:"decimal"});i.value=S[`i${m}-${k}`]||0;i.addEventListener("input",()=>{save(`i${m}-${k}`,i.value);money()});return el("label",{class:"field"},label,i)}));money()}
+$("#indMonth").value=month;$("#indMonth").onchange=renderInds;
+
+/* Dados */
+function renderAll(){renderMonth();renderBranch();renderCal();renderInds();document.querySelectorAll("#reviews select").forEach(s=>s.dispatchEvent(new Event("change")))}
+function replaceState(data){S=data;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}renderAll()}
+$("#print").onclick=()=>print();
+$("#export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"})),a=el("a",{href:url,download:"sistema-2027-backup.json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("#import").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d!=="object"||Array.isArray(d)||!Object.values(d).every(v=>typeof v==="string"||typeof v==="boolean"))throw 0;if(confirm("Substituir os dados atuais pelo backup?")){replaceState(d);$("#msg").textContent="Backup importado."}}catch(x){$("#msg").textContent="Arquivo de backup inválido."}e.target.value=""};
+$("#reset").onclick=()=>{if(confirm("Apagar metas marcadas, anotações e indicadores? Não dá para desfazer.")){replaceState({});$("#msg").textContent="Dados zerados."}};
+
+openTab(0);drawMap();renderAll();
 </script>
 </body>
 </html>
