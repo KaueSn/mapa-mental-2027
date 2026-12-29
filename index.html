@@ -1,148 +1,65 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050a16">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050a16">
 <title>2027 — Evoluir de dentro pra fora</title>
 <style>
-:root{--bg:#050a16;--panel:#0a1730;--cy:#38e1ff;--tx:#e8f7ff;--mu:#a9c4dc;--line:#38e1ff55}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;color:var(--tx);font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;background:var(--bg) linear-gradient(#38e1ff0d 1px,transparent 1px) 0 0/32px 32px;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#38e1ff0d 1px,transparent 1px) 0 0/32px 32px;z-index:-1}
-.wrap{max-width:1080px;margin:auto;padding:16px}
-h1,h2,h3,h4{line-height:1.25;margin:.2em 0 .5em}
-h1{font-size:clamp(1.5rem,6vw,2.6rem);text-shadow:0 0 14px #38e1ff99}
-h2{font-size:1.35rem;color:var(--cy)}
-p{margin:.4em 0}
-.tag{color:var(--cy);font:700 .75rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-.mu{color:var(--mu)}
-.glow{filter:drop-shadow(0 0 6px #38e1ff40);margin:14px 0;min-width:0}
-.win{--c:14px;padding:1px;background:var(--ac,var(--cy));clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));height:100%}
-.win>div{background:linear-gradient(160deg,#0d2144f2,#07112af5);clip-path:inherit;padding:16px;height:100%}
-button,select,input,textarea,.btn{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px 12px;max-width:100%;min-height:42px}
-button,.btn{cursor:pointer}
-button:hover,.btn:hover{border-color:var(--cy)}
+:root{--bg:#050a16;--panel:#0b1833;--cy:#38e1ff;--tx:#e8f7ff;--mu:#a9c4dc;--line:#38e1ff55;--go:#ffd166}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg) linear-gradient(#38e1ff0b 1px,transparent 1px) 0 0/32px 32px;color:var(--tx);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+h1,h2,h3{line-height:1.25;margin:.2em 0 .5em}h1{font-size:clamp(1.4rem,6vw,2.4rem);text-shadow:0 0 14px #38e1ff88}h2{color:var(--cy);font-size:1.3rem}h3{font-size:1.05rem}p{margin:.4em 0}
+a{color:var(--cy)}ul,ol{padding-left:20px}
+.tag{color:var(--cy);font:700 .72rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.mu{color:var(--mu)}
+.win{border:1px solid var(--ac,var(--line));border-left-width:4px;background:linear-gradient(160deg,#0e2247,#07112a);padding:14px;margin:12px 0;box-shadow:0 0 14px #38e1ff22;min-width:0;border-radius:2px 14px 2px 14px}
+button,select,input,textarea,.btn{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px 11px;min-height:42px;max-width:100%}
+button,.btn{cursor:pointer}button:hover{border-color:var(--cy)}button:disabled{opacity:.5;cursor:default}
 button[aria-selected=true],button[aria-pressed=true]{background:var(--cy);color:#03101f;font-weight:700}
-input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--cy);margin:2px 0 0}
-textarea{width:100%;min-height:110px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--cy);margin:1px 0 0}
+input[type=search],input[type=date],input[type=number],textarea,select{width:100%;color-scheme:dark}textarea{min-height:80px}
 :focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 14px}
-.tabs{position:sticky;top:0;z-index:5;background:#050a16f2;padding:8px 0}
-.tabs button{flex:1 1 auto}
-progress{width:100%;height:10px;appearance:none;border:0;background:#132746}
-progress::-webkit-progress-bar{background:#132746}
-progress::-webkit-progress-value{background:var(--ac,var(--cy))}
-progress::-moz-progress-bar{background:var(--ac,var(--cy))}
-.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
-dl{margin:8px 0 0}dt{color:var(--ac,var(--cy));font-weight:700;font-size:.8rem;text-transform:uppercase}dd{margin:0 0 8px}
-ul{padding-left:20px;margin:.3em 0}
-.chip{display:inline-block;border:1px solid var(--ac,var(--line));color:var(--ac,var(--cy));padding:0 8px;font-size:.8rem;font-weight:700}
-#mapbox{position:relative;height:640px}
-#mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);width:132px;border:2px solid var(--ac,var(--cy));box-shadow:0 0 12px var(--ac,#38e1ff);font-weight:700}
-.node.core{width:190px;height:190px;border-radius:50%;left:50%;top:50%;display:grid;place-content:center;text-align:center;background:var(--panel)}
-.node[aria-expanded=true]{background:var(--ac);color:#03101f}
-@media(max-width:720px){
-#mapbox{height:auto;display:flex;flex-direction:column;gap:8px}
-#mapbox svg{display:none}
-.node,.node.core{position:static;transform:none;width:100%}
-.node.core{height:auto;border-radius:3px;padding:16px}
-}
-#day{scroll-margin-top:120px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.cal b{color:var(--cy);font-size:.75rem}
-.cal button{padding:2px;min-width:0;min-height:48px;font-size:.85rem}
-.cal .sun{border-color:#8ea2ff}
-.cal .mark{border:2px solid #ffd166;color:#ffd166;font-weight:700}
-.cal button[aria-pressed=true]{color:#03101f}
-input[type=number]{width:100%}
-.field{display:block;margin:6px 0}
-.items{list-style:none;padding:0;display:grid;gap:8px}
-.item{width:100%;text-align:left;display:grid;gap:2px;border-left:6px solid var(--cy)}
-.slot{border-left:6px solid var(--cy);padding-left:10px}.slot.estudo{border-left:6px double #ffd166}
-.item.estudo{border-left:6px double #ffd166}
-.kind{display:inline-block;justify-self:start;border:1px solid var(--cy);padding:0 8px;font-size:.75rem;font-weight:700;color:var(--cy)}
-.estudo .kind,.kind.estudo{border-style:dashed;border-color:#ffd166;color:#ffd166}
-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#0a1730;color:var(--tx);border:2px solid var(--cy);padding:18px;box-shadow:0 0 30px #38e1ff66}
-dialog::backdrop{background:#000c}
-footer{text-align:center;color:var(--mu);padding:24px 0;font-size:.9rem}
-@media(prefers-reduced-motion:no-preference){
-.panel{animation:in .25s ease-out}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-html{scroll-behavior:smooth}
-}
-@media print{
-body{background:#fff;color:#000}body::before,.tabs,button,.btn,#p-mapa,#p-agenda{display:none!important}
-section.panel[hidden]{display:block!important}
-#p-mapa[hidden],#p-agenda[hidden]{display:none!important}
-.glow{filter:none}.win{clip-path:none;background:#777;height:auto}.win>div{background:#fff;clip-path:none}
-h1,h2,.tag,dt,.chip,.mu{color:#000;text-shadow:none}
-textarea,input,select{color:#000;background:#fff}
-}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row select{width:auto;flex:1 1 150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 12px}
+.tabs{position:sticky;top:0;z-index:5;background:#050a16f5;padding:8px 0;gap:4px}.tabs button{flex:1 1 auto;padding:6px 8px;min-height:38px;font-size:.9rem}
+progress{width:100%;height:9px;accent-color:var(--cy)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+dl{margin:8px 0}dt{color:var(--cy);font-weight:700;font-size:.78rem;text-transform:uppercase}dd{margin:0 0 9px}
+.badge{display:inline-block;border:1px solid var(--cy);padding:0 7px;font-size:.73rem;font-weight:700;margin:0 4px 4px 0}
+.b-fato{border-color:#5dffa9;color:#5dffa9}.b-dec{border-color:#8ea2ff;color:#b8c4ff}.b-sug{border-style:dashed;border-color:var(--go);color:var(--go)}.b-wait{border-style:dotted;border-color:#ff9f68;color:#ffb48a}
+.list{list-style:none;padding:0;display:grid;gap:7px}.list button{width:100%;text-align:left;border-left:5px solid var(--ac,var(--cy))}
+.done>span:first-of-type,.done .ttl{text-decoration:line-through}
+#mapbox{position:relative;height:660px}#mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:146px;border:2px solid var(--ac,var(--cy));box-shadow:0 0 10px var(--ac,#38e1ff);font-weight:700;font-size:.9rem}
+.core{width:196px;height:196px;border-radius:50%;left:50%;top:50%;display:grid;place-content:center;text-align:center;background:var(--panel)}
+@media(max-width:760px){.tabs{position:static}#mapbox{height:auto;display:flex;flex-direction:column;gap:7px}#mapbox svg{display:none}.node{position:static;transform:none;width:100%}.core{height:auto;border-radius:3px;padding:12px}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.cal b{color:var(--cy);font-size:.72rem}
+.cal button{padding:2px;min-width:0;min-height:46px;font-size:.85rem}.cal .mark{border:2px solid var(--go)}
+dialog{width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;background:#0a1730;color:var(--tx);border:2px solid var(--cy);padding:16px}dialog::backdrop{background:#000c}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{body{background:#fff;color:#000}.tabs,button,.btn,input{display:none!important}.win{background:#fff;box-shadow:none}h1,h2,.tag,dt,.mu,.badge{color:#000;text-shadow:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="glow"><div class="win"><div>
-<p class="tag">[ Sistema · Janela de status ]</p>
-<h1>2027 — Evoluir de dentro pra fora</h1>
-<p>Meta + Prazo + Plano + Ações</p>
-<p class="mu">Sem login. Sem backend. Sem desculpa.</p>
-<p>Progresso do ano: <b id="yearTxt"></b></p>
-<progress id="yearBar" max="100" value="0" aria-label="Progresso do ano"></progress>
-<p id="warn" role="alert" hidden>⚠ Este navegador não permitiu salvar. Use “Exportar” antes de sair.</p>
-</div></div></header>
+<header class="win"><p class="tag">[ Sistema · Janela de status ]</p><h1>2027 — Evoluir de dentro pra fora</h1>
+<p>Consistência vale mais que intensidade. Sem sacrificar sono, saúde, família ou estabilidade.</p>
+<p id="yearTxt"></p><progress id="yearBar" max="100" value="0" aria-label="Progresso das metas"></progress>
+<p id="warn" role="alert" hidden></p></header>
 <noscript><p>Ative o JavaScript para usar o sistema.</p></noscript>
 <nav class="tabs row" role="tablist" aria-label="Seções"></nav>
-<main>
-<section class="panel" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa">
-<h2>Mapa mental</h2><p class="mu">Escolha um ramo para expandir.</p>
-<div id="mapbox"></div><div id="branch" aria-live="polite"></div><div class="grid" id="phases"></div>
-</section>
-<section class="panel" role="tabpanel" id="p-meses" aria-labelledby="t-meses" hidden>
-<h2>Meses</h2><div class="row" id="monthBtns" role="group" aria-label="Escolher mês"></div><div id="month"></div>
-<div class="glow"><div class="win"><div><h3>Progresso por área no ano</h3><div class="grid" id="areaProg"></div></div></div></div>
-</section>
-<section class="panel" role="tabpanel" id="p-semana" aria-labelledby="t-semana" hidden>
-<h2>Semana · segunda a domingo</h2><div class="grid" id="week"></div>
-</section>
-<section class="panel" role="tabpanel" id="p-agenda" aria-labelledby="t-agenda" hidden>
-<h2>Agenda · Calendário 2027</h2>
-<div class="row"><button id="prev" aria-label="Mês anterior">←</button><select id="calMonth" aria-label="Mês"></select><button id="next" aria-label="Próximo mês">→</button></div>
-<div class="glow"><div class="win"><div><div class="cal" id="cal"></div><div id="day" aria-live="polite"></div></div></div></div>
-<div class="glow"><div class="win"><div><h3>Marcos do ano</h3><ul id="marks"></ul><p><b>EQI — aguardando detalhes</b> (sem data e sem horário definidos)</p></div></div></div>
-</section>
-<section class="panel" role="tabpanel" id="p-revisao" aria-labelledby="t-revisao" hidden>
-<h2>Revisão</h2>
-<div class="grid" id="reviews"></div>
-<div class="glow"><div class="win"><div><h3>Indicadores do mês</h3><select id="indMonth" aria-label="Mês dos indicadores"></select><div class="grid" id="inds"></div><p id="balance"></p></div></div></div>
-<div class="glow"><div class="win"><div><h3>Seus dados</h3><p class="mu">Ficam só neste navegador.</p>
-<div class="row"><button id="print">Imprimir</button><button id="export">Exportar backup</button><label class="btn">Importar backup <input id="import" type="file" accept=".json,application/json"></label><button id="reset">Restaurar (zerar tudo)</button></div>
-<p id="msg" role="status"></p></div></div></div>
-</section>
-</main>
-<footer>Sistema 2027 · Evoluir de dentro pra fora · Que seja 1% todo dia.</footer>
+<main></main>
+<footer class="mu"><p>Sistema 2027 · Que seja 1% todo dia. Fontes, princípios e privacidade estão na aba Dados.</p></footer>
 </div>
-<dialog id="pop" aria-labelledby="popTitle">
-<p class="tag">[ Sistema · Detalhe do item ]</p>
-<h2 id="popTitle"></h2><div id="popBody"></div>
-<button id="popClose">Fechar</button>
-</dialog>
+<dialog id="pop" aria-labelledby="popTitle"><p class="tag">[ Sistema · Detalhe ]</p><h2 id="popTitle"></h2><div id="popBody"></div><button id="popClose">Fechar</button></dialog>
 <script>
 "use strict";
-const AREAS=[["Fé","#c9a7ff"],["Saúde","#5dffa9"],["Sono","#8ea2ff"],["EQI","#ff8fc7"],["Finanças","#ffd166"],["ADM","#38e1ff"],["Inglês","#ff9f68"],["Família","#ff8585"],["Aparência","#f2a6ff"],["Lazer","#b7f264"],["IA","#66f0dc"]];
-const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const PHASES=[["Fundação","Jan–Mar",0,2,"Revisão em 31/03"],["Expansão","Abr–Ago",3,7,"Marcos em 31/08"],["Consolidação","Set–Dez",8,11,"Revisão em 31/12"]];
 /* Cada mês: [tema, objetivo, prioridades, 11 metas na ordem de AREAS]. Meta: "meta|plano|ação|ação" */
 const PLAN=[
 ["Ligar o sistema","Instalar as âncoras do dia com o mínimo viável.","Acordar 5:30 · telas off 21h · registrar",[
 "Criar um momento diário de fé|Começar com 10 minutos após acordar|Escolher a leitura do mês|Anotar uma gratidão por dia",
-"Iniciar o treino 3x por semana|Sessões curtas e leves|Escolher os dias fixos|Agendar uma avaliação de saúde",
-"Acordar 5:30 com sono 21:30–5:30|Antecipar o horário aos poucos|Programar alarme longe da cama|Desligar telas às 21h",
-"Abrir o registro diário de EQI|Uma linha por dia, sem perfeccionismo|Definir onde registrar|Anotar os detalhes que faltam sobre o EQI",
+"Retomar o treino Upper/Lower|Retomar aos poucos após o início do ciclo|Escolher os dias fixos|Agendar uma avaliação de saúde",
+"Acordar 5:30 e deitar 21:30–21:45|Antecipar o horário aos poucos|Programar alarme longe da cama|Desligar telas às 21h",
+"Abrir o registro diário de EQI|Uma linha por dia, sem perfeccionismo|Definir onde registrar|Anotar o que ajudou no dia",
 "Mapear para onde vai o dinheiro|Registrar tudo por 30 dias|Anotar cada gasto|Separar fixos e variáveis",
 "Ter uma única lista de tarefas|Centralizar e revisar no domingo|Reunir pendências soltas|Definir 3 prioridades por semana",
 "Praticar inglês todo dia|15 minutos no mesmo bloco|Fazer um teste de nível inicial|Criar lista de palavras",
@@ -179,7 +96,7 @@ const PLAN=[
 "Definir um plano de treino por ciclo|Oito semanas com registro|Rever exercícios|Buscar orientação profissional se precisar",
 "Medir a qualidade do sono|Nota de 1 a 5 ao acordar|Anotar despertares|Cortar o que piora a nota",
 "Aplicar uma prática em situações reais|Escolher um contexto por semana|Planejar a resposta antes|Registrar o resultado",
-"Revisar dívidas e juros|Priorizar os mais caros|Listar saldos e taxas|Traçar ordem de quitação",
+"Conferir o que restou das pendências|Revisar após o feirão|Listar o que falta|Planejar sem nova dívida",
 "Planejar o trimestre em entregas|Dividir em marcos quinzenais|Escolher 3 resultados|Bloquear tempo de foco",
 "Conversar em inglês toda semana|Parceiro, aula ou assistente de voz|Agendar 4 conversas|Preparar tópicos",
 "Aprender algo junto|Atividade nova em dupla ou grupo|Escolher a atividade|Praticar duas vezes",
@@ -282,127 +199,203 @@ const PLAN=[
 "Registrar o que manter em 2028|Poucos hábitos que valeram|Escolher 3|Deixar anotado",
 "Descansar de verdade|Dias sem produtividade|Desligar notificações|Aproveitar a companhia",
 "Definir o papel da IA em 2028|Onde usar e onde não usar|Escrever 3 regras|Guardar os melhores fluxos"]]];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+function el(tag,attrs,...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v===undefined||v===null||v===false)continue;if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="style")n.style.cssText=v;else n.setAttribute(k,v===true?"":v)}n.append(...kids.flat(Infinity).filter(x=>x!==null&&x!==undefined&&x!==false));return n}
 
-const KEY="sistema2027:v2",$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
-let S={};
-try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v&&typeof v==="object")S=v}catch(e){$("#warn").hidden=false}
-function save(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}}
-function el(tag,attrs,...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="style")n.style.cssText=v;else n.setAttribute(k,v)}n.append(...kids);return n}
-const win=(ac,...k)=>el("div",{class:"glow",style:ac?"--ac:"+ac:""},el("div",{class:"win"},el("div",{},...k)));
-const lastDay=m=>new Date(2027,m+1,0);
-const br=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1);
-const pct=ids=>ids.length?Math.round(ids.filter(i=>S[i]===true).length/ids.length*100):0;
-const monthIds=m=>AREAS.map((_,a)=>`g${m}-${a}`),areaIds=a=>MONTHS.map((_,m)=>`g${m}-${a}`);
-const bar=(label,ids)=>el("div",{},el("p",{},`${label}: ${pct(ids)}%`),el("progress",{max:100,value:pct(ids),"aria-label":label}));
-const list=items=>el("ul",{},...items.map(i=>el("li",{},i)));
-function check(key,label,after){const c=el("input",{type:"checkbox"});c.checked=S[key]===true;c.addEventListener("change",()=>{save(key,c.checked);after&&after()});return el("label",{class:"check"},c,el("span",{},label))}
-function goal(m,a,title){const[meta,plano,x,y]=PLAN[m][3][a].split("|");
-return win(AREAS[a][1],el("span",{class:"chip"},title||AREAS[a][0]),check(`g${m}-${a}`,meta,progress),
-el("dl",{},el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano),el("dt",{},"Ações"),el("dd",{},list([x,y]))))}
-function progress(){const all=MONTHS.flatMap((_,m)=>monthIds(m));$("#yearTxt").textContent=`${pct(all)}% · ${all.filter(i=>S[i]===true).length} de ${all.length} metas`;$("#yearBar").value=pct(all);
-$("#monthBar")?.replaceChildren(bar("Progresso de "+MONTHS[month],monthIds(month)));
-$("#areaProg").replaceChildren(...AREAS.map(([n,c],a)=>{const b=bar(n,areaIds(a));b.style.cssText="--ac:"+c;return b}))}
+/* ---------- Armazenamento e migração (nunca apaga chaves antigas) ---------- */
+const KEY="sistema2027:v3";let S={},canSave=true;
+const warn=t=>{$("#warn").textContent="⚠ "+t;$("#warn").hidden=false};
+const isData=d=>d&&typeof d==="object"&&!Array.isArray(d)&&Object.values(d).every(v=>typeof v==="string"||typeof v==="boolean");
+function persist(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){warn("Não foi possível salvar neste navegador. Exporte um backup antes de sair.")}}
+(function load(){try{const cur=localStorage.getItem(KEY);
+if(cur!==null){try{const d=JSON.parse(cur);if(!isData(d))throw 0;S=d}catch(e){canSave=false;warn("Os dados salvos não puderam ser lidos. Nada foi sobrescrito; importe um backup.")}return}
+const v2=localStorage.getItem("sistema2027:v2");if(v2){try{const d=JSON.parse(v2);for(const[k,v]of Object.entries(d||{}))if(typeof v==="string"||typeof v==="boolean")S[k]=v}catch(e){S["old:sistema2027:v2"]=v2}}
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k==="mapa2027"||/^mapa-(semana|mensal|semanal|mes)-/.test(k))S["old:"+k]=localStorage.getItem(k)}
+persist()}catch(e){warn("Este navegador bloqueou o armazenamento. Exporte um backup antes de sair.")}})();
+const set=(k,v)=>{if(v===null)delete S[k];else S[k]=v;persist()};
 
-/* Abas */
-const TABS=[["mapa","Mapa"],["meses","Meses"],["semana","Semana"],["agenda","Agenda-Calendário"],["revisao","Revisão"]];
-function openTab(i,focus){TABS.forEach(([id],j)=>{const t=$("#t-"+id);t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$("#p-"+id).hidden=i!==j});if(focus)$("#t-"+TABS[i][0]).focus()}
-TABS.forEach(([id,name],i)=>$(".tabs").append(el("button",{role:"tab",id:"t-"+id,"aria-controls":"p-"+id,onclick:()=>openTab(i),onkeydown:e=>{const n=TABS.length,to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(to!==undefined){e.preventDefault();openTab(to,true)}}},name)));
+/* ---------- Áreas ---------- */
+const AREAS=[["Fé","#c9a7ff","Fé como base do que se quer ser."],["Saúde física e mental","#5dffa9","Energia e equilíbrio sustentam o resto."],["Sono e descanso","#8ea2ff","Sem sono, a constância não se mantém."],["EQI e capacitação","#ff8fc7","Aprender com ética e método."],["Finanças","#ffd166","Estabilidade antes de novos passos."],["ADM (faculdade)","#38e1ff","Formação em Administração (EAD), sem atropelar a adaptação."],["Inglês","#ff9f68","Ampliar acesso a estudo e oportunidades."],["Pessoas","#ff8585","Família e amizades não são sobra de agenda."],["Pessoal","#f2a6ff","Cuidado consigo, sem excesso."],["Lazer, hobbies e viagens","#b7f264","Prazer e recuperação, não obrigação."],["IA e automação","#66f0dc","Ganhar tempo e criar possibilidade de renda extra."],["Vida administrativa e digital","#d9e2ec","Ordem em documentos, tarefas e contas."]];
+/* índice antigo -> área atual: EQI antigo (autorregulação) -> saúde mental; ADM antigo (organização) -> vida administrativa */
+const OLDAREA=[0,1,2,1,4,11,6,7,8,9,10];
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const PHASES=[["Preparação","29–31/12/2026",["Sono e rotina","Preparar o início do ciclo","Mapear finanças"]],["Fundação e adaptação","Jan–Mar",["Adaptação e capacitação","Sono e saúde","Mini-reserva e pendências"]],["Expansão","Abr–Ago",["Capacitação EQI","Reserva de emergência","Treino e energia"]],["Consolidação","Set–Dez",["Consolidar o trabalho","Fechar o ano financeiro","Pessoas e descanso"]]];
+const phaseOf=d=>PHASES[d.getFullYear()<2027?0:d.getMonth()<3?1:d.getMonth()<8?2:3];
+const WAITS={salario:"primeiro salário",aprov:"aproveitamento e tempo de curso por escrito",matric:"matrícula na faculdade",x1:"mini-reserva concluída",x2:"pendências regularizadas",x3:"reserva de 3–6 meses"};
+const ADM=["Pedir aproveitamento por escrito|Só depois do primeiro salário|Reunir histórico e documentos|Solicitar aproveitamento e tempo de curso","Decidir sobre a matrícula|Comparar tempo, carga e orçamento|Ler a resposta recebida|Decidir com calma","Organizar o ambiente de estudo|Um lugar e um calendário|Listar matérias|Anotar entregas","Criar o ritmo de estudo|Blocos curtos três vezes por semana|Revisar a aula|Fazer exercícios","Acompanhar entregas|Conferir prazos no início da semana|Atualizar a lista|Antecipar uma entrega","Revisar o semestre de estudo|Ver o que funcionou|Comparar carga real|Ajustar os blocos","Revisar conteúdos difíceis|Escolher poucos temas|Refazer exercícios|Anotar dúvidas","Conferir avaliações|Planejar pela data oficial|Marcar avaliações|Revisar antes","Proteger o sono em época de prova|Distribuir o estudo|Começar antes|Evitar virar a noite","Aplicar um conceito na prática|Ligar matéria a um caso fictício|Escolher o conceito|Escrever um resumo","Preparar o próximo período|Usar informações oficiais|Ver calendário|Separar material","Fechar o ano na faculdade|Registrar o que ficou pendente|Guardar comprovantes|Listar próximos passos"];
+const EQI=["Aprender como o trabalho funciona|Perguntar e anotar na adaptação|Listar dúvidas|Confirmar horários e regras","Conhecer os produtos de investimento|Um grupo de produtos por semana|Estudar risco, prazo e liquidez|Explicar com palavras próprias","Praticar o atendimento|Escuta e perfil antes de oferta|Montar roteiro de perguntas|Treinar uma conversa fictícia","Firmar compliance e ética|Ler as regras aplicáveis|Anotar o que não pode|Conferir dúvidas com o responsável","Organizar carteira e processos|Rotina de acompanhamento|Definir um checklist|Revisar pendências","Melhorar a comunicação|Clareza e linguagem simples|Gravar uma explicação|Pedir retorno","Revisar o semestre de trabalho|Pedir retorno sincero|Listar avanços|Escolher um foco","Aprofundar um produto|Estudo com fonte pública|Escolher o tema|Preparar um resumo","Fortalecer relacionamento|Acompanhamento no tempo certo|Padronizar anotações|Cumprir o combinado","Avaliar certificações futuras|Possibilidade, aguardando confirmação|Ver requisitos oficiais|Conversar antes de decidir","Refinar processos|Remover retrabalho|Medir uma rotina|Atualizar o checklist","Fazer o balanço profissional|Registrar aprendizados do ano|Listar resultados sem dados de clientes|Definir foco de 2028"];
+/* ---------- Metas ---------- */
+const lastDay=m=>new Date(2027,m+1,0),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,br=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`,dt=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const GOALS=[];
+function addGoal(id,area,month,text,deps,end){const[meta,plano,a,b]=text.split("|");GOALS.push({id,area,month,meta,plano,acts:[a,b],deps:deps||[],start:month===null?null:iso(new Date(2027,month,1)),end:end===undefined?iso(lastDay(month)):end})}
+const FINDEP={"2-4":["x2"],"7-4":["x2"],"9-4":["x2"]};
+PLAN.forEach((p,m)=>{p[3].forEach((t,old)=>{const a=OLDAREA[old];addGoal(`g${m}-${old}`,a,m,t,a===6?["salario"]:FINDEP[`${m}-${old}`])});
+addGoal(`f${m}`,5,m,ADM[m],m===0?["salario"]:m===1?["salario","aprov"]:["salario","matric"]);addGoal(`e${m}`,3,m,EQI[m])});
+[["p0",11,"Organizar o sistema e o primeiro backup|Deixar tudo em um lugar|Conferir esta página|Exportar um backup"],["p1",2,"Testar o ritmo de sono|Antecipar sem rigidez|Desligar telas às 21h|Deitar entre 21:30 e 21:45"],["p2",3,"Listar o que confirmar antes do início|Perguntas objetivas|Anotar dúvidas sobre horário e trajeto|Separar documentos"]].forEach(([id,a,t])=>{addGoal(id,a,0,t,[],"2026-12-31");GOALS.at(-1).month=-1;GOALS.at(-1).start="2026-12-29"});
+[["x1","Formar a mini-reserva|Primeiro passo da sequência financeira|Definir onde guardar|Registrar o valor atingido",[],null],["x2","Regularizar pendências no feirão|Previsto para fevereiro ou março de 2027|Levantar condições por escrito|Quitar sem criar nova dívida",["x1"],"2027-03-31"],["x3","Formar reserva de 3 a 6 meses|Só depois das pendências|Calcular o custo mensal|Acompanhar todo mês",["x2"],null],["x4","Morar sozinho|Só com a reserva formada|Simular o custo|Decidir com a reserva pronta",["x3"],null]].forEach(([id,t,deps,end])=>{addGoal(id,4,0,t,deps,end);GOALS.at(-1).month=null;GOALS.at(-1).start=null});
+const goalById=id=>GOALS.find(g=>g.id===id);
+const met=k=>k[0]==="x"?S[k]===true:S["ok:"+k]===true;
+const waiting=g=>g.deps.filter(k=>!met(k)).map(k=>WAITS[k]);
+const actKey=(g,i)=>`a:${g.id}-${i}`;
+const progressOf=g=>S[g.id]===true?100:g.acts.filter((_,i)=>S[actKey(g,i)]===true).length/g.acts.length*100;
+function statusOf(g){if(S[g.id]===true)return"Concluída";if(S["x:"+g.id]===true)return"Descartada";if(waiting(g).length)return"Aguardando";return progressOf(g)?"Em andamento":"A iniciar"}
+const nextAct=g=>waiting(g).length?"Aguardando: "+waiting(g).join(" e "):S[g.id]===true?"Nenhuma — concluída":g.acts.find((_,i)=>S[actKey(g,i)]!==true)||"Marcar a meta como concluída";
+const avg=list=>{const l=list.filter(g=>S["x:"+g.id]!==true);return l.length?Math.floor(l.reduce((s,g)=>s+progressOf(g),0)/l.length):0};
+const prazo=g=>g.end?br(dt(g.end)):"Aguardando confirmação";
 
-/* Mapa radial */
-let branch=-1;
-function drawMap(){const box=$("#mapbox"),NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");box.append(svg,el("div",{class:"node core"},el("span",{class:"tag"},"Núcleo"),el("span",{},"2027"),el("span",{},"Evoluir de dentro pra fora")));
-AREAS.forEach(([n,c],a)=>{const g=2*Math.PI*a/AREAS.length-Math.PI/2,x=50+39*Math.cos(g),y=50+42*Math.sin(g),l=document.createElementNS(NS,"line");
-for(const[k,v]of Object.entries({x1:"50%",y1:"50%",x2:x+"%",y2:y+"%",stroke:c,"stroke-width":2,opacity:.7}))l.setAttribute(k,v);svg.append(l);
-box.append(el("button",{class:"node",style:`--ac:${c};left:${x}%;top:${y}%`,"aria-expanded":"false","aria-controls":"branch",onclick:()=>openBranch(a)},n))})}
-function openBranch(a){branch=branch===a?-1:a;document.querySelectorAll("#mapbox button").forEach((b,i)=>b.setAttribute("aria-expanded",i===branch));renderBranch();if(branch>=0)$("#branch").scrollIntoView({block:"nearest"})}
-function renderBranch(){const out=$("#branch");out.replaceChildren();if(branch<0)return;const g=el("div",{class:"grid"});MONTHS.forEach((n,m)=>g.append(goal(m,branch,n)));out.append(el("h3",{style:"color:"+AREAS[branch][1]},AREAS[branch][0]+" · 12 meses"),g)}
-PHASES.forEach(([n,range,a,b,mark])=>$("#phases").append(win("",el("p",{class:"tag"},range),el("h3",{},n),el("p",{},mark),list(PLAN.slice(a,b+1).map((p,i)=>MONTHS[a+i]+": "+p[0])))));
+/* ---------- Rotina e calendário ---------- */
+const FIRST=new Date(2026,11,29),LAST=new Date(2027,11,31),START="2027-01-11";
+const todaySP=(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return dt(`${p.year}-${p.month}-${p.day}`)})();
+const clamp=d=>d<FIRST?FIRST:d>LAST?LAST:d;
+const DOW=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const weekNo=d=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,28))/6048e5);
+const focusGoal=(d,area)=>{if(d.getFullYear()<2027)return goalById(area===2?"p1":area===3?"p2":area===11?"p0":null)||GOALS.find(g=>g.month===0&&g.area===area);return GOALS.find(g=>g.month===d.getMonth()&&g.area===area)};
+/* item: chave, ordem, horário ("" = sem horário confirmado), duração min, tipo T/E/C/K, área, título, passos, dependências, rótulo de horário */
+function it(k,sort,time,dur,type,area,title,steps,extra){return Object.assign({k,sort,time,dur,type,area,title,steps,deps:[],when:""},extra)}
+const PREP=["Listar perguntas sobre o início do ciclo","Separar documentos e roupas","Organizar a lista de tarefas e o backup","Planejar marmitas da primeira semana","Revisar o orçamento do mês","Testar o horário de acordar e o trajeto no mapa","Ler sobre ética e atendimento em fonte pública"];
+function baseDay(d){const w=(d.getDay()+6)%7,s=iso(d),work=s>=START,m=d.getMonth(),L=[];
+L.push(it("acordar","05:30","05:30",null,"C",2,"Acordar 05:30",["Levantar no primeiro alarme","Beber água e buscar luz natural"]));
+L.push(it("fe","05:40","05:40",d.getFullYear()<2027||m<3?20:30,"T",0,"Bíblia e oração",["Ler um trecho","Orar","Anotar uma gratidão"]));
+if(w<5&&work){L.push(it("eqi-estudo","12:30","12:30",30,w%2?"E":"E",w%2?3:5,w%2?"EQI — capacitação: aula e aplicação":"ADM — faculdade: estudo e entregas",w%2?["Assistir ou fazer um módulo (vídeo em velocidade normal)","Anotar um ponto","Aplicar esse ponto quando couber"]:["Revisar a matéria da faculdade","Fazer exercícios","Conferir as próximas entregas"],{deps:w%2?[]:["salario","matric"]}));
+L.push(it("treino","18:00","",60,"T",1,w===4?"Treino leve (só se sono e recuperação permitirem)":w===2?"Descanso do treino":"Treino "+(w===0||w===3?"Upper":"Lower"),w===2?["Recuperar","Alongar se quiser"]:["Aquecer","Cumprir o treino sem pressa","Parar se o sono ficar em risco"],{when:"Após o trabalho — horário aguardando confirmação"}));
+L.push(it("registro","20:45","",5,"K",3,"Registro diário da EQI",["Uma linha: o que aprendi","Uma dúvida, sem dados de clientes"],{when:"Sem horário definido"}))}
+if(!work){L.push(it("prep","09:30","09:30",45,"T",d.getFullYear()<2027?[11,3,11][d.getDate()-29]:3,d.getFullYear()<2027?["Organizar o sistema e exportar um backup","Listar o que confirmar antes do início","Planejar a primeira semana com folga"][d.getDate()-29]:(w>4?"Descansar e rever a semana com leveza":PREP[w]),["Escolher o necessário","Fazer só o que couber","Anotar o que ficou para confirmar"]))}
+L.push(it("ingles","18:30","18:30",20,"E",6,"Inglês",["Ouvir ou ler um trecho curto","Repetir em voz alta","Anotar 3 expressões"],{deps:["salario"]}));
+if(w<5)L.push(it("pessoas","19:30","19:30",30,"T",7,"Presença com as pessoas, sem telas",["Guardar o celular","Conversar ou ajudar em algo"]));
+if(w===1||w===3||w===4)L.push(it("lazer","20:00","20:00",45,"T",9,"Lazer: guitarra com fone (sugestão)",["Fazer pelo prazer","Sem meta de desempenho"]));
+if(w===5){const ia=weekNo(d)%2;L.push(it("alterna","10:30","10:30",60,"E",ia?10:4,ia?"Estudo de IA e automação":"Estudo de finanças",ia?["Escolher uma tarefa","Testar sem dados sensíveis","Anotar se poupa tempo ou pode virar renda"]:["Registrar gastos","Conferir o passo atual da sequência financeira"]));
+L.push(it("marmita","11:30","11:30",120,"T",1,"Preparar marmitas e congelar",["Listar","Cozinhar","Porcionar e congelar"]));L.push(it("lazer","14:00","14:00",180,"T",9,"Lazer livre ou passeio",["Escolher algo que dê prazer","Sem culpa se for só descansar"]))}
+if(w===6){L.push(it("familia","09:00","09:00",180,"C",7,"Fé, família e descanso",["Estar presente","Descansar"]));L.push(it("lazer","14:00","14:00",180,"T",9,"Descanso e lazer",["Fazer o que recupera"]));L.push(it("revisao","17:30","17:30",30,"K",11,"Revisão leve e plano da semana",["Abrir a aba Revisão","Marcar o que fez","Escolher 3 prioridades"]))}
+if(d.getDate()===lastDay(m).getDate()&&d.getFullYear()===2027)L.push(it("fechar-mes","17:00","17:00",30,"K",11,"Revisão de "+MONTHS[m],["Abrir Revisão mensal","Registrar números e ajustes"]));
+if(d.getDate()===1)L.push(it("abrir-mes","07:45","07:45",15,"K",11,"Abrir o mês: "+PLAN[m][0],["Ler o objetivo do mês","Escolher 3 prioridades"]));
+L.push(it("telas","21:00","21:00",null,"C",2,"Telas desligadas",["Deixar o celular fora do alcance"]),it("cama","21:30","21:30",null,"C",2,"Cama entre 21:30 e 21:45 (dormir ~22:00)",["Diminuir as luzes","Deitar"],{}));
+return L.map(x=>Object.assign(x,{id:s+"|"+x.k,date:s}))}
+const cache={};const base=d=>cache[iso(d)]||(cache[iso(d)]=baseDay(d));
+const movedTo=x=>S["mv:"+x.id]||x.date;
+function itemsOf(d){const s=iso(d),own=base(d).filter(x=>movedTo(x)===s),come=Object.keys(S).filter(k=>k.startsWith("mv:")&&S[k]===s).map(k=>base(dt(k.slice(3,13))).find(x=>x.id===k.slice(3))).filter(x=>x&&x.date!==s);
+return own.concat(come).sort((a,b)=>a.sort.localeCompare(b.sort))}
+const itemState=x=>S["t:"+x.id]==="done"?"Concluído":S["t:"+x.id]==="skip"?"Descartado":x.deps.some(k=>!met(k))?"Aguardando":x.date!==movedTo(x)?"Reagendado":"Planejado";
+const range=(a,b)=>{const out=[];for(let d=new Date(Math.max(a,FIRST));d<=b&&d<=LAST;d.setDate(d.getDate()+1))out.push(new Date(d));return out};
+function stats(days){const l=days.flatMap(itemsOf).filter(x=>!["Descartado","Aguardando"].includes(itemState(x)));const n=l.filter(x=>itemState(x)==="Concluído").length;return{n,total:l.length,pct:l.length?Math.floor(n/l.length*100):0,titles:l.filter(x=>itemState(x)==="Concluído").map(x=>br(dt(movedTo(x))).slice(0,5)+" "+x.title)}}
+const monday=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
+function weekGoal(mon){const first=new Date(Math.max(mon,FIRST));if(first.getFullYear()<2027||iso(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6))<START)return"Preparar o início com descanso";const ref=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+3),m=ref.getFullYear()<2027?0:Math.min(ref.getFullYear()>2027?11:ref.getMonth(),11),i=Math.floor((ref.getDate()-1)/7),p=PLAN[m][2].split(" · ");return`${["Começar","Praticar","Firmar","Fechar","Fechar"][i]}: ${p[i%p.length]}`}
 
-/* Meses */
-const today=new Date();
-let month=today.getFullYear()===2027?today.getMonth():0;
-function renderMonth(){const[tema,obj,prio]=PLAN[month],phase=PHASES.find(p=>month>=p[2]&&month<=p[3]);
-document.querySelectorAll("#monthBtns button").forEach((b,i)=>b.setAttribute("aria-pressed",i===month));
-const g=el("div",{class:"grid"});AREAS.forEach((_,a)=>g.append(goal(month,a)));
-$("#month").replaceChildren(win("",el("p",{class:"tag"},`${phase[0]} · ${phase[1]}`),el("h3",{},`${MONTHS[month]} — ${tema}`),el("p",{},"Objetivo: "+obj),el("p",{},"Prioridades: "+prio),el("div",{id:"monthBar"})),g);progress()}
-MONTHS.forEach((n,i)=>$("#monthBtns").append(el("button",{"aria-label":n,onclick:()=>{month=i;renderMonth()}},n.slice(0,3))));
+/* ---------- Componentes ---------- */
+const TYPE={T:"Tarefa",E:"Estudo",C:"Compromisso",K:"Checklist"};
+const badge=(t,c)=>el("span",{class:"badge "+(c||"")},t);
+const sug=()=>badge("Proposta sugerida/ajustável","b-sug"),wait=t=>badge("Aguardando: "+t,"b-wait");
+const win=(...k)=>el("div",{class:"win"},...k);
+const ul=a=>el("ul",{},a.map(x=>el("li",{},x)));
+const dl=pairs=>el("dl",{},pairs.filter(Boolean).flatMap(([a,b])=>[el("dt",{},a),el("dd",{},b)]));
+const meter=(label,pct)=>el("div",{},el("p",{},`${label}: ${pct}%`),el("progress",{max:100,value:pct,"aria-label":label}));
+const check=(key,label,disabled)=>{const c=el("input",{type:"checkbox",disabled,"data-k":"c-"+key,onchange:()=>{set(key,c.checked||null);refresh()}});c.checked=S[key]===true||key.startsWith("done:")&&S["t:"+key.slice(5)]==="done";return el("label",{class:"check"},c,el("span",{},label))};
+function note(key,label,initial){const t=el("textarea",{"data-k":"n-"+key,oninput:()=>set(key,t.value)});t.value=key in S?S[key]:initial||"";return el("label",{},el("b",{},label),t)}
+function goalBtn(g,prefix){const st=statusOf(g);return el("li",{},el("button",{"data-k":"g-"+g.id,"aria-haspopup":"dialog",style:"--ac:"+AREAS[g.area][1],onclick:e=>openGoal(g.id,e.currentTarget)},el("div",{class:"ttl"},(prefix||"")+g.meta),el("small",{class:"mu"},`${AREAS[g.area][0]} · ${prazo(g)} · ${st}${st==="Aguardando"?": "+waiting(g).join(" e "):""} · ${Math.floor(progressOf(g))}%`)))}
+const goalList=a=>a.length?el("ul",{class:"list"},a.map(g=>goalBtn(g))):el("p",{class:"mu"},"Nenhuma meta com esses critérios.");
+function itemRow(x){const st=itemState(x),blocked=st==="Aguardando",c=el("input",{type:"checkbox",disabled:blocked||st==="Descartado","aria-label":"Concluir "+x.title,"data-k":"ci-"+x.id,onchange:()=>{set("t:"+x.id,c.checked?"done":null);refresh()}});c.checked=st==="Concluído";
+return el("li",{class:"row",style:"flex-wrap:nowrap;align-items:stretch"},c,el("button",{"data-k":"i-"+x.id,"aria-haspopup":"dialog",style:"--ac:"+AREAS[x.area][1],class:st==="Concluído"?"done":"",onclick:e=>openItem(x,e.currentTarget)},el("b",{},x.time||x.when||"Sem horário")," ",badge(TYPE[x.type]),x.time&&x.type!=="C"?sug():null,el("div",{class:"ttl"},x.title),el("small",{class:"mu"},st==="Aguardando"?"Aguardando: "+x.deps.filter(k=>!met(k)).map(k=>WAITS[k]).join(" e "):st)))}
+function dayBlock(d){const l=itemsOf(d);return el("div",{},["C","T","E","K"].map(t=>{const sub=l.filter(x=>x.type===t&&itemState(x)!=="Descartado");return[el("h3",{},{C:"Compromissos",T:"Tarefas",E:"Estudo",K:"Checklist"}[t]+" · por horário"),sub.length?el("ul",{class:"list"},sub.map(itemRow)):el("p",{class:"mu"},"Nada deste tipo neste dia.")]}),l.some(x=>itemState(x)==="Descartado")?[el("h3",{},"Descartados (sem culpa; abra para restaurar)"),el("ul",{class:"list"},l.filter(x=>itemState(x)==="Descartado").map(itemRow))]:null,l.length?null:el("p",{},"Dia livre: os itens foram reagendados. Descansar também conta."))}
+const moved=d=>{const l=base(d).filter(x=>movedTo(x)!==iso(d));return l.length?el("div",{},el("h3",{},"Reagendados deste dia"),el("ul",{class:"list"},l.map(x=>el("li",{},el("button",{onclick:()=>{set("mv:"+x.id,null);refresh()}},`${x.title} → ${br(dt(movedTo(x)))} · trazer de volta`))))):null};
 
-/* Rotina única (Semana e Agenda). Item: [horário, "T" tarefa | "E" estudo, área, título, detalhe]. 0 = segunda */
-const DAYS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-const AM=["Treino","Caminhada ou mobilidade","Treino","Caminhada ou mobilidade","Treino","Movimento livre","Descanso ativo"];
-const ENG=["vocabulário","escuta","conversação","leitura","revisão","série ou podcast","leitura leve"];
-const NOTE="12:30 é um bloco sugerido e ajustável, não é horário oficial da faculdade nem da EQI.";
-const ADM_STUDY=["12:30","E",5,"ADM — faculdade: estudo e entregas","Revisar a matéria da faculdade, fazer exercícios e conferir as próximas entregas."];
-const EQI_STUDY=["12:30","E",3,"EQI — capacitação: aula e aplicação","Assistir ou fazer o módulo de capacitação, anotar e aplicar um ponto."];
-const SAT=[["10:30","E",4,"Estudo de finanças"],["10:30","E",10,"Estudo de IA"]];
-function baseItems(w,parity){const list=[["05:30","T",2,"Acordar 5:30"],["05:40","T",0,"Momento de fé"],["06:15","T",1,AM[w]],["07:15","T",8,"Cuidado pessoal"],["18:30","E",6,"Inglês: "+ENG[w]],["21:00","T",2,"Telas off (até 21h)"],["21:30","T",2,"Dormir"],["","T",3,"Registro diário de EQI"]];
-if(w<5)list.push(["08:00","T",5,"ADM: pendências"],w%2?EQI_STUDY:ADM_STUDY,["19:30","T",7,"Presença em casa, sem telas"]);
-if(w===5)list.push(["09:00","T",7,"Tempo com a família"],parity===undefined?["10:30","E",4,"Finanças ou IA (semanas alternadas)"]:SAT[parity],["14:00","T",9,"Bloco de lazer"]);
-if(w===6)list.push(["09:00","T",7,"Fé e família"],["15:00","T",9,"Descanso e lazer"],["16:00","T",5,"Planejar a semana"],["17:00","T",4,"Revisar as finanças"]);
-return list}
-const byTime=(a,b)=>(a[0]||"99").localeCompare(b[0]||"99");
-const kindName=k=>k==="E"?"Estudo":"Tarefa";
+/* ---------- Popups ---------- */
+const pop=$("#pop");let opener=null,drawPop=null;
+function show(title,draw,from){if(!pop.open)opener=from&&from.dataset.k;drawPop=()=>{$("#popTitle").textContent=typeof title==="function"?title():title;$("#popBody").replaceChildren(...draw().filter(Boolean))};drawPop();if(!pop.open)pop.showModal();pop.scrollTop=0;$("#popClose").focus()}
+$("#popClose").onclick=()=>pop.close();
+pop.addEventListener("close",()=>{drawPop=null;render();const n=opener&&document.querySelector(`main section:not([hidden]) [data-k="${opener}"]`);(n||$('[aria-selected="true"]')).focus()});
+function openGoal(id,from){const g=goalById(id);show(g.meta,()=>{const w=waiting(g),done=S[g.id]===true,drop=S["x:"+g.id]===true,m=g.month;
+return[el("p",{},badge(AREAS[g.area][0]),badge(statusOf(g)),sug(),w.length?wait(w.join(" e ")):null,g.end?null:wait("confirmação de prazo")),
+dl([["Meta (resultado)",g.meta],["Prazo",prazo(g)],["Por que importa",AREAS[g.area][2]],["Plano",g.plano],["Início",g.start?br(dt(g.start)):"Aguardando confirmação"],["Conclusão prevista",prazo(g)],["Dependências",g.deps.length?ul(g.deps.map(k=>`${WAITS[k]} — ${met(k)?"atendida":"pendente"}`)):"Nenhuma"],["Próxima ação",nextAct(g)],["Critério de conclusão","As ações marcadas e o resultado conferido na revisão."],["Marcos",ul(g.acts.map((a,i)=>`${i+1}º: ${a}`))]]),
+el("h3",{},"Ações"),...g.acts.map((a,i)=>check(actKey(g,i),a,w.length>0)),meter("Progresso",Math.floor(progressOf(g))),
+g.id[0]==="x"&&S["p:fin"]?el("p",{},badge("Privado neste navegador"),S["p:fin"]):null,
+el("div",{class:"row"},el("button",{disabled:w.length>0,onclick:()=>{set(g.id,!done||null);refresh()}},done?"Reabrir meta":"Concluir meta"),el("button",{onclick:()=>{set("x:"+g.id,!drop||null);refresh()}},drop?"Retomar meta":"Descartar meta"),
+el("button",{onclick:()=>{const d=clamp(g.end?dt(g.end):todaySP);cal={y:d.getFullYear(),m:d.getMonth(),d:d.getDate()};opener=null;pop.close();openTab("agenda",true)}},"Ver na Agenda"))]},from)}
+function openItem(x,from){show(x.title,()=>{const st=itemState(x),g=focusGoal(dt(x.date),x.area),w=x.deps.filter(k=>!met(k)).map(k=>WAITS[k]),date=el("input",{type:"date",min:iso(FIRST),max:iso(LAST),value:movedTo(x),"aria-label":"Nova data"}),msg=el("p",{role:"status"});
+return[el("p",{},badge(TYPE[x.type]),badge(AREAS[x.area][0]),badge(st),x.time&&x.type!=="C"?sug():null,x.type==="C"?badge("Decisão","b-dec"):null,w.length?wait(w.join(" e ")):null),
+dl([["Data",br(dt(movedTo(x)))],["Horário",x.time?x.time+(x.type==="C"?"":" (sugerido, ajustável; não é horário oficial)"):x.when],x.dur?["Duração",x.dur+" min (sugerida, ajustável)"]:null,["Passo a passo",ul(x.steps)],["Material / link",x.area===3?"Materiais públicos na aba EQI. Material interno não é publicado aqui.":x.area===5?"Material da faculdade (aguardando matrícula).":"Nenhum material específico."],["Critério de conclusão",x.steps.length>1?"Passos feitos no tempo que couber.":"Feito."],["Status",st]]),
+g?el("div",{},el("h3",{},"Objetivo ligado"),dl([["Meta",g.meta],["Prazo",prazo(g)],["Plano",g.plano],["Ações",ul(g.acts)]]),el("button",{onclick:()=>openGoal(g.id)},"Abrir a meta")):null,
+el("div",{class:"row"},el("button",{disabled:w.length>0,onclick:()=>{set("t:"+x.id,st==="Concluído"?null:"done");refresh()}},st==="Concluído"?"Desmarcar":"Concluir"),el("button",{onclick:()=>{set("t:"+x.id,st==="Descartado"?null:"skip");refresh()}},st==="Descartado"?"Restaurar":"Descartar")),
+el("label",{},"Reagendar para",date),el("button",{onclick:()=>{if(!date.value||date.value<iso(FIRST)||date.value>iso(LAST)){msg.textContent="Escolha uma data entre 29/12/2026 e 31/12/2027.";return}set("mv:"+x.id,date.value===x.date?null:date.value);refresh();$("#popBody [role=status]").textContent="Reagendado para "+br(dt(date.value))+"."}},"Reagendar"),msg]},from)}
 
-/* Semana */
-DAYS.forEach((day,w)=>$("#week").append(win("",el("h3",{},day),el("ol",{class:"items"},...baseItems(w).sort(byTime).map(([time,k,a,title])=>el("li",{class:"slot"+(k==="E"?" estudo":"")},el("b",{},time||"Sem horário")," ",el("span",{class:"kind"},kindName(k)),el("div",{},title)))))));
+/* ---------- Telas ---------- */
+let cal=(()=>{const d=clamp(todaySP);return{y:d.getFullYear(),m:d.getMonth(),d:d.getDate()}})(),month=todaySP.getFullYear()===2027?todaySP.getMonth():0,filters={q:"",area:"",status:"",end:""},reviewW=Math.max(0,Math.min(52,weekNo(todaySP))),reviewM=month;
+const sel=(label,opts,value,fn,k)=>{const s=el("select",{"aria-label":label,"data-k":k,onchange:()=>fn(s.value)},opts.map(([v,t])=>el("option",{value:v},t)));s.value=value;return s};
+const openItemsBtn=d=>{cal={y:d.getFullYear(),m:d.getMonth(),d:d.getDate()};openTab("agenda",true)};
 
-function itemsOf(d){const w=(d.getDay()+6)%7,m=d.getMonth();
-const week=Math.floor((Date.UTC(d.getFullYear(),m,d.getDate())-Date.UTC(2026,11,28))/6048e5);
-const list=baseItems(w,week%2);
-if(d.getDate()===1)list.push(["07:45","T",5,"Abrir o mês: "+PLAN[m][0]]);
-if(d.getDate()===lastDay(m).getDate())list.push(["17:30","T",5,"Revisão de "+MONTHS[m]]);
-return list.sort(byTime)}
-let opener=null;
-function openItem(d,[time,k,a,title,detail],button){const m=d.getMonth(),[meta,plano,x,y]=PLAN[m][3][a].split("|");opener=button;
-$("#popTitle").textContent=title;
-$("#popBody").replaceChildren(el("p",{},`${br(d)}/2027 · ${time||"Sem horário definido"} · ${AREAS[a][0]}`),el("span",{class:"kind"+(k==="E"?" estudo":"")},kindName(k)),
-el("dl",{},...(detail?[el("dt",{},"Neste bloco"),el("dd",{},detail)]:[]),el("dt",{},"Meta"),el("dd",{},meta),el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano,...(detail?[el("p",{},"Observação: "+NOTE)]:[])),el("dt",{},"Ações"),el("dd",{},list([x,y]))));
-$("#pop").showModal();$("#pop").scrollTop=0}
-$("#popClose").onclick=()=>$("#pop").close();
-$("#pop").addEventListener("close",()=>opener&&opener.focus());
-function dayList(d){return el("ol",{class:"items"},...itemsOf(d).map(it=>{const[time,k,a,title]=it,b=el("button",{class:"item"+(k==="E"?" estudo":""),"aria-haspopup":"dialog",onclick:()=>openItem(d,it,b)},el("b",{},time||"Sem horário"),el("span",{class:"kind"},kindName(k)),el("span",{},title),el("small",{class:"mu"},AREAS[a][0]+" · "+PLAN[d.getMonth()][3][a].split("|")[0]));return el("li",{},b)}))}
+function vMapa(){const box=el("div",{id:"mapbox"}),NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");box.append(svg,el("div",{class:"node core"},el("span",{class:"tag"},"Núcleo"),el("b",{},"2027"),el("span",{},"Evoluir de dentro pra fora")));
+AREAS.forEach(([n,c],a)=>{const r=2*Math.PI*a/AREAS.length-Math.PI/2,x=50+39*Math.cos(r),y=50+44*Math.sin(r),l=document.createElementNS(NS,"line");for(const[k,v]of Object.entries({x1:"50%",y1:"50%",x2:x+"%",y2:y+"%",stroke:c,"stroke-width":2,opacity:.6}))l.setAttribute(k,v);svg.append(l);
+box.append(el("button",{class:"node","data-k":"area-"+a,"aria-haspopup":"dialog",style:`--ac:${c};left:${x}%;top:${y}%`,onclick:e=>openArea(a,e.currentTarget)},`${n} · ${avg(GOALS.filter(g=>g.area===a))}%`))});
+return[el("h2",{},"Mapa mental"),el("p",{class:"mu"},"Escolha uma área para ver metas e detalhes."),box]}
+function openArea(a,from){show(AREAS[a][0],()=>{const mine=GOALS.filter(g=>g.area===a),now=mine.find(g=>g.month===(todaySP.getFullYear()<2027?-1:month))||mine.find(g=>g.month===0)||mine[0];
+return[el("p",{},AREAS[a][2]),meter("Progresso da área",avg(mine)),a===0&&S["p:faith"]?el("p",{},badge("Privado neste navegador"),S["p:faith"]):null,el("h3",{},"Meta em foco"),dl([["Meta",now.meta],["Prazo",prazo(now)],["Plano",now.plano],["Ações",ul(now.acts)],["Status",statusOf(now)],["Dependências",now.deps.length?now.deps.map(k=>WAITS[k]).join("; "):"Nenhuma"],["Próxima ação",nextAct(now)],["Critério de conclusão","Ações marcadas e resultado conferido na revisão."]]),el("h3",{},"Todas as metas da área"),goalList(mine)]},from)}
 
-/* Calendário */
-function marksOf(d){const m=d.getMonth(),out=[];if(d.getDay()===0)out.push("Planejar a semana");if(d.getDate()===1)out.push("Início: "+PLAN[m][0]);
-if(d.getDate()===lastDay(m).getDate()){out.push("Fechamento e revisão de "+MONTHS[m]);if(m===2)out.push("Revisão da Fundação");if(m===7)out.push("Marcos da Expansão");if(m===11)out.push("Revisão da Consolidação e do ano")}return out}
-let cm=month,cd=today.getFullYear()===2027?today.getDate():1;
-function renderCal(){$("#calMonth").value=cm;const cal=$("#cal");cal.replaceChildren(...["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>el("b",{},x)));
-for(let i=0;i<(new Date(2027,cm,1).getDay()+6)%7;i++)cal.append(el("span"));
-for(let n=1;n<=lastDay(cm).getDate();n++){const d=new Date(2027,cm,n),mk=marksOf(d),big=mk.some(t=>!t.startsWith("Planejar"));
-cal.append(el("button",{class:big?"mark":d.getDay()===0?"sun":"","aria-pressed":n===cd,"aria-label":`${br(d)}${mk.length?": "+mk.join(", "):""}`,onclick:()=>{cd=n;renderCal();cal.querySelectorAll("button")[n-1].focus({preventScroll:true});$("#day").scrollIntoView({block:"start"})}},String(n)+(big?" ★":"")))}
-const d=new Date(2027,cm,cd),note=el("textarea",{"aria-label":"Agenda do dia "+br(d)});note.value=S[`day${cm}-${cd}`]||"";note.addEventListener("input",()=>save(`day${cm}-${cd}`,note.value));
-$("#day").replaceChildren(el("h3",{},br(d)+"/2027"),list(marksOf(d)),dayList(d),el("h4",{},"Anotações do dia"),note)}
-const setCal=m=>{cm=(m+12)%12;cd=1;renderCal()};
-$("#prev").onclick=()=>setCal(cm-1);$("#next").onclick=()=>setCal(cm+1);$("#calMonth").onchange=e=>setCal(+e.target.value);
-for(const s of["#calMonth","#indMonth"])MONTHS.forEach((n,i)=>$(s).append(el("option",{value:i},n)));
-MONTHS.forEach((n,m)=>$("#marks").append(el("li",{},`${br(lastDay(m))} — fechamento de ${n}${m===2?" + revisão da Fundação":m===7?" + marcos da Expansão":m===11?" + revisão final":""}`)));
+function vHoje(){const d=clamp(todaySP),l=itemsOf(d),next=l.find(x=>itemState(x)==="Planejado"||itemState(x)==="Reagendado"),ph=phaseOf(d),y=d.getFullYear(),m=d.getMonth();
+const open=GOALS.filter(g=>g.end&&!["Concluída","Descartada"].includes(statusOf(g))&&g.end>=iso(d)).sort((a,b)=>a.end.localeCompare(b.end)).slice(0,5);
+return[el("h2",{},"Hoje · "+br(d)),todaySP<FIRST?el("p",{},"O plano começa em 29/12/2026."):null,
+el("div",{class:"grid"},win(el("h3",{},"Foco de hoje"),el("p",{},iso(d)<START?"Preparação, descanso e sono no horário.":next?next.title:"Descansar."),el("h3",{},"Próxima ação"),next?el("ul",{class:"list"},itemRow(next)):el("p",{},"Nada pendente hoje."),meter("Checklist do dia",stats([d]).pct),el("button",{onclick:()=>openItemsBtn(d)},"Ver o dia na Agenda")),
+win(el("h3",{},"Foco da semana"),el("p",{},weekGoal(monday(d))),el("h3",{},"Objetivo do mês"),el("p",{},y<2027?"Preparar o começo sem pressa.":`${MONTHS[m]}: ${PLAN[m][1]}`),el("h3",{},"3 prioridades do ciclo"),el("p",{},sug()),el("ol",{},ph[2].map(t=>el("li",{},t))),el("p",{class:"mu"},"O resto fica em manutenção ou backlog."))),
+win(el("h3",{},"Prazos próximos"),goalList(open)),
+win(el("h3",{},"Bloqueios e confirmações"),el("p",{class:"mu"},"Marque apenas o que já aconteceu."),check("ok:salario","Primeiro salário recebido"),check("ok:aprov","Aproveitamento e tempo de curso recebidos por escrito",!met("salario")),check("ok:matric","Matrícula na faculdade feita",!met("aprov")),...["x1","x2","x3"].map(k=>el("p",{},met(k)?badge("Concluído: "+WAITS[k],"b-fato"):wait(WAITS[k]))),el("p",{},wait("horário oficial, trajeto e horário do treino")),S["p:eqi"]?el("p",{},badge("Privado neste navegador"),S["p:eqi"]):null),
+win(el("h3",{},"Progresso por área"),el("div",{class:"grid"},AREAS.map((a,i)=>meter(a[0],avg(GOALS.filter(g=>g.area===i))))))]}
 
-/* Revisão */
-const weeks=[];for(let i=0;i<53;i++){const a=new Date(2026,11,28+i*7),b=new Date(2026,11,28+i*7+6);weeks.push(`${br(a)} a ${br(b)}`)}
-const nowWeek=Math.min(52,Math.max(0,Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,11,28))/6048e5)));
-[["Semanal","w",weeks,nowWeek,["Planejei a semana no domingo","Mantive acordar 5:30 e telas off 21h","Cumpri os treinos","Pratiquei inglês","Registrei o EQI","Revisei ADM e gastos","Estive presente com a família"]],
-["Mensal","m",MONTHS,month,["Revisei as 11 áreas","Atualizei os indicadores","Celebrei um avanço","Escolhi um ajuste","Defini 3 prioridades do próximo mês"]],
-["Trimestral","q",["1º tri · Jan–Mar","2º tri · Abr–Jun","3º tri · Jul–Set","4º tri · Out–Dez"],Math.floor(month/3),["Comparei metas e resultados","Revisei finanças e reserva","Avaliei saúde e sono","Medi o inglês","Cortei o que não funciona","Replanejei o próximo ciclo"]]]
-.forEach(([name,p,periods,start,items])=>{const sel=el("select",{"aria-label":"Período da revisão "+name.toLowerCase()}),body=el("div");periods.forEach((t,i)=>sel.append(el("option",{value:i},t)));sel.value=start;
-function draw(){const k=p+sel.value,ids=items.map((_,i)=>`${k}-${i}`),prog=el("div"),up=()=>prog.replaceChildren(bar("Concluído",ids)),note=el("textarea",{"aria-label":`Anotações da revisão ${name.toLowerCase()}`,placeholder:"Anotações livres"});
-note.value=S[k+"-note"]||"";note.addEventListener("input",()=>save(k+"-note",note.value));up();body.replaceChildren(...items.map((t,i)=>check(ids[i],t,up)),prog,note)}
-sel.addEventListener("change",draw);draw();$("#reviews").append(win("",el("h3",{},name),sel,body))});
+function vAno(){return[el("h2",{},"Ano e depois"),...PHASES.map((p,i)=>win(el("p",{class:"tag"},p[1]),el("h3",{},p[0]),el("p",{},sug(),p[2].join(" · ")),i?ul(MONTHS.map((n,m)=>[n,m]).filter(([,m])=>(m<3?1:m<8?2:3)===i).map(([n,m])=>`${n}: ${PLAN[m][0]} — ${PLAN[m][1]}`)):ul(["29/12: organizar e fazer backup","30/12: listar confirmações","31/12: planejar com folga"]))),
+win(el("h3",{},"Depois de 2027 — só marcos e dependências"),ul(["Morar sozinho: depende da reserva de 3–6 meses","Físico natural (Classic Physique): longo prazo, sem anabolizantes","Certificações futuras: possibilidade, aguardando confirmação","Hobbies, na ordem: guitarra com fone → natação → violão → artes marciais → desenho ou dança → surfe ou skate"])),
+win(el("h3",{},"Direções do ano"),el("p",{},badge("Decisão","b-dec"),"Lazer de 8–10 h por semana; ao menos 1 viagem no ano se as finanças permitirem, sem nova dívida."),el("p",{},badge("Decisão","b-dec"),"Sequência financeira: mini-reserva → pendências → reserva → moradia."),el("p",{},badge("Decisão","b-dec"),"IA e automação também como caminho possível de renda extra.")),
+win(el("h3",{},"Como ler os rótulos"),el("p",{},badge("Fato confirmado","b-fato"),"Faculdade de Administração é EAD."),el("p",{},badge("Decisão","b-dec"),"Acordar 05:30, telas até 21:00, cama 21:30–21:45."),el("p",{},sug(),"Horários de blocos, metas mensais e prioridades."),el("p",{},wait("horário oficial, trajeto, treino, matrícula e valores")))]}
 
-/* Indicadores */
+function vMeses(){const m=month;return[el("h2",{},"Meses"),sel("Mês",MONTHS.map((n,i)=>[i,n]),m,v=>{month=+v;render()},"mes"),win(el("h3",{},`${MONTHS[m]} — ${PLAN[m][0]}`),el("p",{},"Objetivo: "+PLAN[m][1]),el("p",{},sug(),"Prioridades: "+PLAN[m][2]),meter("Metas do mês",avg(GOALS.filter(g=>g.month===m)))),
+win(el("h3",{},"Checklist do mês"),...["Revisei as áreas","Atualizei os indicadores","Celebrei um avanço","Escolhi um ajuste","Defini 3 prioridades do próximo mês"].map((t,i)=>check(`m${m}-${i}`,t))),goalList(GOALS.filter(g=>g.month===m))]}
+
+const WEEKCHK=["Planejei a semana no domingo","Mantive acordar 5:30 e telas off 21h","Cumpri os treinos possíveis","Pratiquei inglês (quando liberado)","Fiz o registro da EQI","Revisei tarefas e gastos","Estive presente com a família"];
+function vSemana(){const d=dt(`${cal.y}-${cal.m+1}-${cal.d}`),mon=monday(d),days=range(mon,new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6)),w=weekNo(mon),go=n=>{const t=clamp(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n));cal={y:t.getFullYear(),m:t.getMonth(),d:t.getDate()};render()};
+return[el("h2",{},"Semana · segunda a domingo"),el("div",{class:"row"},el("button",{"data-k":"wp",onclick:()=>go(-7)},"← Anterior"),el("button",{"data-k":"wn",onclick:()=>go(7)},"Próxima →")),win(el("p",{},"Objetivo: "+weekGoal(mon)),meter("Itens da semana",stats(days).pct)),
+el("div",{class:"grid"},days.map(x=>win(el("h3",{},`${DOW[(x.getDay()+6)%7]} ${br(x)}`),el("ul",{class:"list"},itemsOf(x).filter(i=>itemState(i)!=="Descartado").map(itemRow))))),win(el("h3",{},"Checklist da semana"),...WEEKCHK.map((t,i)=>check(`w${w}-${i}`,t)))]}
+
+function vAgenda(){const{y,m}=cal,d=new Date(y,m,cal.d),months=[["2026-11","Dezembro 2026"],...MONTHS.map((n,i)=>["2027-"+i,n+" 2027"])],goM=v=>{const[a,b]=v.split("-").map(Number);cal={y:a,m:b,d:a===2026?29:1};render()},idx=months.findIndex(x=>x[0]===`${y}-${m}`);
+const grid=el("div",{class:"cal"},["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(x=>el("b",{},x)));for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)grid.append(el("span"));
+for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const x=new Date(y,m,n),out=x<FIRST,mark=n===new Date(y,m+1,0).getDate()||iso(x)===START;grid.append(el("button",{disabled:out,class:mark?"mark":"","data-k":"d-"+iso(x),"aria-pressed":String(n===cal.d),"aria-label":br(x)+(iso(x)===START?" início do ciclo":"")+(mark?" marco":""),onclick:()=>{cal.d=n;render();$(`[data-k="d-${iso(x)}"]`).focus({preventScroll:true});$("#dayPanel").scrollIntoView({block:"start"})}},String(n)+(mark?"★":"")))}
+const mons=[];for(let t=monday(new Date(y,m,1));t<=new Date(y,m+1,0);t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7))if(new Date(t.getFullYear(),t.getMonth(),t.getDate()+6)>=FIRST)mons.push(t);
+return[el("h2",{},"Agenda · Calendário"),el("div",{class:"row"},el("button",{"data-k":"mp",disabled:idx===0,"aria-label":"Mês anterior",onclick:()=>goM(months[idx-1][0])},"←"),sel("Mês",months,`${y}-${m}`,goM,"cm"),el("button",{"data-k":"mn",disabled:idx===12,"aria-label":"Próximo mês",onclick:()=>goM(months[idx+1][0])},"→")),
+win(el("p",{},"Objetivo do mês: "+(y<2027?"Preparar o começo sem pressa.":PLAN[m][1])),grid),win(el("h3",{},"Objetivo de cada semana"),ul(mons.map(t=>`Semana de ${br(t).slice(0,5)}: ${weekGoal(t)}`))),
+el("div",{class:"win",id:"dayPanel",style:"scroll-margin-top:130px"},el("h2",{},`${DOW[(d.getDay()+6)%7]} ${br(d)}`),meter("Checklist do dia",stats([d]).pct),dayBlock(d),moved(d),note(`day${y===2027?"":y+"-"}${m}-${cal.d}`,"Anotações do dia"))]}
+
+function vMetas(){const out=el("div"),count=el("p",{role:"status"}),draw=()=>{const q=filters.q.toLowerCase(),l=GOALS.filter(g=>(!q||(g.meta+" "+g.plano+" "+g.acts.join(" ")).toLowerCase().includes(q))&&(filters.area===""||g.area===+filters.area)&&(!filters.status||statusOf(g)===filters.status)&&(!filters.end||(filters.end==="none"?!g.end:g.end&&g.end.startsWith(filters.end))));count.textContent=`${l.length} de ${GOALS.length} metas`;out.replaceChildren(goalList(l))};
+const q=el("input",{type:"search",placeholder:"Buscar metas","aria-label":"Buscar metas",oninput:()=>{filters.q=q.value;draw()}});q.value=filters.q;
+const ends=[["","Todos os prazos"],["2026-12","Dez/2026"],...MONTHS.map((n,i)=>["2027-"+pad(i+1),n]),["none","Aguardando confirmação"]];draw();
+return[el("h2",{},"Metas e objetivos"),q,el("div",{class:"row"},sel("Área",[["","Todas as áreas"],...AREAS.map((a,i)=>[i,a[0]])],filters.area,v=>{filters.area=v;draw()}),sel("Status",[["","Todos os status"],...["A iniciar","Em andamento","Aguardando","Concluída","Descartada"].map(x=>[x,x])],filters.status,v=>{filters.status=v;draw()}),sel("Prazo",ends,filters.end,v=>{filters.end=v;draw()})),count,out]}
+
+const TRACKS=[["Produtos de investimento",["Comparar risco, prazo e liquidez de um produto","Explicar o produto em linguagem simples"]],["Atendimento e relacionamento",["Preparar perguntas de perfil e objetivo","Registrar o combinado, sem expor dados"]],["Compliance e ética",["Ler as regras aplicáveis ao seu cargo","Anotar dúvidas e confirmar com o responsável"]],["Comunicação",["Ensaiar uma explicação de 2 minutos","Pedir retorno a alguém"]],["Carteira e processos",["Montar um checklist de acompanhamento","Revisar pendências toda semana"]],["Certificações futuras",["Conferir requisitos na fonte oficial","Decidir só após confirmação (aguardando)"]]];
+const link=(t,u)=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener noreferrer"},t));
+const LINKS=[["ANBIMA — novas certificações de distribuição","https://www.anbima.com.br/pt_br/especial/novas-certificacoes-de-distribuicao.htm"],["B3 Educação","https://www.b3.com.br/en/educacao"],["CVM","https://www.gov.br/cvm/pt-br"],["Banco Central — aprender a administrar finanças pessoais (gov.br)","https://www.gov.br/pt-br/servicos/aprender-a-administrar-suas-financas-pessoais"]];
+function vEqi(){return[el("h2",{},"EQI · Capacitação"),win(el("p",{},sug(),"Trilhas práticas. Nenhum material interno está aqui."),el("p",{},wait("horário oficial, trilhas e materiais indicados oficialmente")),S["p:eqi"]?el("p",{},badge("Privado neste navegador"),S["p:eqi"]):null),
+el("div",{class:"grid"},TRACKS.map(([t,a],i)=>win(el("h3",{},t),...a.map((x,j)=>check(`eq:${i}-${j}`,x)),meter(t,Math.floor(a.filter((_,j)=>S[`eq:${i}-${j}`]===true).length/a.length*100))))),win(el("h3",{},"Materiais públicos"),el("ul",{},LINKS.map(l=>link(...l)))),win(el("h3",{},"Metas mensais de capacitação"),goalList(GOALS.filter(g=>g.id[0]==="e")))]}
+
+const FIELDS=[["fez","O que fiz"],["nao","O que não fiz e por quê"],["apr","Aprendizados"],["num","Números"],["adj","Ajustes"]];
+function review(kind,key,days,goals,noteKey){const s=stats(days),done=goals.filter(g=>S[g.id]===true);const auto={fez:s.titles.concat(done.map(g=>"Meta: "+g.meta)).join("\n"),num:`${s.n} de ${s.total} itens (${s.pct}%) · ${done.length} metas concluídas`,apr:S[noteKey]||""};
+return[el("p",{},`${kind}: ${s.n} de ${s.total} itens (${s.pct}%) · ${done.length} metas`),...FIELDS.map(([f,l])=>note(`rv:${key}-${f}`,l,auto[f])),el("button",{onclick:()=>{set(`rv:${key}-fez`,null);set(`rv:${key}-num`,null);render()}},"Atualizar 'O que fiz' e 'Números'")]}
 const INDS=[["hab","Dias com âncoras cumpridas"],["rec","Receita (R$)"],["gas","Gastos (R$)"],["res","Reserva (R$)"],["ing","Inglês (horas)"],["tre","Treinos (sessões)"]];
-function renderInds(){const m=$("#indMonth").value,money=()=>{$("#balance").textContent="Saldo do mês (receita − gastos): "+((+S[`i${m}-rec`]||0)-(+S[`i${m}-gas`]||0)).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
-$("#inds").replaceChildren(...INDS.map(([k,label])=>{const i=el("input",{type:"number",min:0,step:"any",inputmode:"decimal"});i.value=S[`i${m}-${k}`]||0;i.addEventListener("input",()=>{save(`i${m}-${k}`,i.value);money()});return el("label",{class:"field"},label,i)}));money()}
-$("#indMonth").value=month;$("#indMonth").onchange=renderInds;
+function vRevisao(){const a=new Date(2026,11,28+reviewW*7),days=range(a,new Date(2026,11,28+reviewW*7+6)),m=reviewM,q=Math.floor(m/3);
+const olds=Object.keys(S).filter(k=>k.startsWith("old:")||/^q\d/.test(k));
+return[el("h2",{},"Revisão"),win(el("h3",{},"Semanal rápida"),sel("Semana",Array.from({length:53},(_,i)=>[i,`${br(new Date(2026,11,28+i*7))} a ${br(new Date(2026,11,34+i*7))}`]),reviewW,v=>{reviewW=+v;render()},"rw"),...review("Semana","w"+reviewW,days,[],`w${reviewW}-note`),el("h3",{},"Checklist"),...WEEKCHK.map((t,i)=>check(`w${reviewW}-${i}`,t))),
+win(el("h3",{},"Mensal completa"),sel("Mês",MONTHS.map((n,i)=>[i,n]),m,v=>{reviewM=+v;render()},"rm"),...review("Mês","m"+m,range(new Date(2027,m,1),lastDay(m)),GOALS.filter(g=>g.month===m),`m${m}-note`),el("h3",{},"Indicadores"),el("div",{class:"grid"},INDS.map(([k,l])=>{const i=el("input",{type:"number",min:0,step:"any",oninput:()=>set(`i${m}-${k}`,i.value)});i.value=S[`i${m}-${k}`]||"";return el("label",{},l,i)}))),
+win(el("h3",{},"Trimestral"),el("p",{},`${q+1}º trimestre`),...["Comparei metas e resultados","Revisei finanças e reserva","Avaliei saúde e sono","Medi o inglês","Cortei o que não funciona","Replanejei o próximo ciclo"].map((t,i)=>check(`q${q}-${i}`,t)),note(`q${q}-note`,"Anotações")),
+olds.length?win(el("h3",{},"Registros de versões anteriores (preservados)"),el("ul",{},olds.map(k=>el("li",{},k+": "+S[k])))):null]}
 
-/* Dados */
-function renderAll(){renderMonth();renderBranch();renderCal();renderInds();document.querySelectorAll("#reviews select").forEach(s=>s.dispatchEvent(new Event("change")))}
-function replaceState(data){S=data;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}renderAll()}
-$("#print").onclick=()=>print();
-$("#export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"})),a=el("a",{href:url,download:"sistema-2027-backup.json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("#import").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d!=="object"||Array.isArray(d)||!Object.values(d).every(v=>typeof v==="string"||typeof v==="boolean"))throw 0;if(confirm("Substituir os dados atuais pelo backup?")){replaceState(d);$("#msg").textContent="Backup importado."}}catch(x){$("#msg").textContent="Arquivo de backup inválido."}e.target.value=""};
-$("#reset").onclick=()=>{if(confirm("Apagar metas marcadas, anotações e indicadores? Não dá para desfazer.")){replaceState({});$("#msg").textContent="Dados zerados."}};
+function download(){const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"})),a=el("a",{href:u,download:`sistema-2027-backup-${iso(todaySP)}.json`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+let msgText="";
+function vDados(){const file=el("input",{type:"file",accept:".json,application/json","data-k":"imp",onchange:async()=>{const f=file.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!isData(d))throw 0;
+const profile=d._tipo==="perfil";if(confirm(profile?"Adicionar o perfil privado? O progresso atual é mantido.":"Restaurar este backup? Valores do arquivo substituem os atuais; o que só existe aqui é mantido.")){for(const[k,v]of Object.entries(d))if(k!=="_tipo")S[k]=v;canSave=true;persist();msgText=profile?"Perfil privado importado.":"Backup importado."}}catch(e){msgText="Arquivo inválido. Nada foi alterado."}render()}});
+return[el("h2",{},"Dados e privacidade"),win(el("p",{},badge("Fato confirmado","b-fato"),"Seus dados ficam só neste navegador e nos backups que você baixar. Não há login nem servidor."),el("p",{},"O código e o site são públicos. Não escreva nele senhas, dados de clientes ou informações sensíveis. Anotações digitadas aqui não são enviadas, mas quem usar este navegador pode vê-las, e o backup não é criptografado."),el("p",{},wait("login com isolamento por conta exige backend aprovado (veja o README)")),el("p",{},"Sem espelhamento de Google ou Microsoft Calendar."),
+el("div",{class:"row"},el("button",{"data-k":"exp",onclick:download},"Exportar backup"),el("label",{class:"btn"},"Importar backup ou perfil ",file),el("button",{onclick:()=>print()},"Imprimir")),el("p",{role:"status"},msgText)),
+win(el("h3",{},"Fontes e princípios"),el("p",{},"Planos “se-então” (intenções de implementação). Exemplo: se chegar 21:00, então o celular sai do quarto."),el("ul",{},link("NCI — Implementation Intentions","https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions")),el("p",{},"Acompanhar o progresso com frequência: barras, checklists e revisão."),el("ul",{},link("APA — monitorar o progresso ajuda a alcançar metas","https://www.apa.org/news/press/releases/2015/10/progress-goals")),el("p",{},"Três prioridades por ciclo e revisão semanal: práticas adotadas neste sistema, sem fonte citada."))]}
 
-openTab(0);drawMap();renderAll();
+const TABS=[["mapa","Mapa",vMapa],["hoje","Hoje",vHoje],["ano","Ano",vAno],["meses","Meses",vMeses],["semana","Semana",vSemana],["agenda","Agenda-Calendário",vAgenda],["metas","Metas",vMetas],["eqi","EQI Capacitação",vEqi],["revisao","Revisão",vRevisao],["dados","Dados",vDados]];
+let tab="mapa";
+function header(){const all=GOALS.filter(g=>S["x:"+g.id]!==true),n=all.filter(g=>S[g.id]===true).length,p=avg(GOALS);$("#yearTxt").textContent=`Progresso: ${p}% · ${n} de ${all.length} metas concluídas`;$("#yearBar").value=p}
+function render(){const t=TABS.find(x=>x[0]===tab),sec=$("#p-"+tab),k=document.activeElement&&document.activeElement.dataset.k;sec.replaceChildren(...t[2]().filter(Boolean));header();if(k&&!pop.open){const n=sec.querySelector(`[data-k="${k}"]`);n&&n.focus({preventScroll:true})}}
+function refresh(){header();if(pop.open&&drawPop){render();const k=document.activeElement.dataset.k,top=pop.scrollTop;drawPop();pop.scrollTop=top;(k&&pop.querySelector(`[data-k="${k}"]`)||$("#popClose")).focus()}else render()}
+function openTab(id,focus){tab=id;for(const[x]of TABS){const b=$("#t-"+x);b.setAttribute("aria-selected",String(x===id));b.tabIndex=x===id?0:-1;$("#p-"+x).hidden=x!==id;if(x!==id)$("#p-"+x).replaceChildren()}render();if(focus)$("#t-"+id).focus()}
+TABS.forEach(([id,name],i)=>{$(".tabs").append(el("button",{role:"tab",id:"t-"+id,"aria-controls":"p-"+id,onclick:()=>openTab(id),onkeydown:e=>{const n=TABS.length,to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(to!==undefined){e.preventDefault();openTab(TABS[to][0],true)}}},name));$("main").append(el("section",{role:"tabpanel",id:"p-"+id,"aria-labelledby":"t-"+id}))});
+openTab("mapa");
 </script>
 </body>
 </html>
