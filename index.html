@@ -33,7 +33,7 @@ dl{margin:8px 0}dt{color:var(--cy);font-weight:700;font-size:.78rem;text-transfo
 .core{width:196px;height:196px;border-radius:50%;left:50%;top:50%;display:grid;place-content:center;text-align:center;background:var(--panel)}
 @media(max-width:760px){.tabs{position:static}#mapbox{height:auto;display:flex;flex-direction:column;gap:7px}#mapbox svg{display:none}.node{position:static;transform:none;width:100%}.core{height:auto;border-radius:3px;padding:12px}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.cal b{color:var(--cy);font-size:.72rem}
-.cal button{padding:2px;min-width:0;min-height:46px;font-size:.85rem}.cal .mark{border:2px solid var(--go)}.cal .inicio{border:3px solid #5dffa9;background:#14523f;font-weight:700}.ini{border:2px solid #5dffa9;padding:8px;color:#5dffa9;font-weight:700}
+.cal button{padding:2px;min-width:0;min-height:46px;font-size:.85rem}.cal .mark{border:2px solid var(--go)}.cal .inicio{border:3px solid #5dffa9;background:#14523f;font-weight:700}.cal .inicio[aria-pressed=true]{color:#fff}.ini{border:2px solid #5dffa9;padding:8px;color:#5dffa9;font-weight:700}
 dialog{width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;background:#0a1730;color:var(--tx);border:2px solid var(--cy);padding:16px}dialog::backdrop{background:#000c}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{body{background:#fff;color:#000}.tabs,button,.btn,input{display:none!important}.win{background:#fff;box-shadow:none}h1,h2,.tag,dt,.mu,.badge{color:#000;text-shadow:none}}
