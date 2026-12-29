@@ -62,6 +62,7 @@ input[type=number]{width:100%}
 .field{display:block;margin:6px 0}
 .items{list-style:none;padding:0;display:grid;gap:8px}
 .item{width:100%;text-align:left;display:grid;gap:2px;border-left:6px solid var(--cy)}
+.slot{border-left:6px solid var(--cy);padding-left:10px}.slot.estudo{border-left:6px double #ffd166}
 .item.estudo{border-left:6px double #ffd166}
 .kind{display:inline-block;justify-self:start;border:1px solid var(--cy);padding:0 8px;font-size:.75rem;font-weight:700;color:var(--cy)}
 .estudo .kind,.kind.estudo{border-style:dashed;border-color:#ffd166;color:#ffd166}
@@ -326,34 +327,36 @@ const g=el("div",{class:"grid"});AREAS.forEach((_,a)=>g.append(goal(month,a)));
 $("#month").replaceChildren(win("",el("p",{class:"tag"},`${phase[0]} · ${phase[1]}`),el("h3",{},`${MONTHS[month]} — ${tema}`),el("p",{},"Objetivo: "+obj),el("p",{},"Prioridades: "+prio),el("div",{id:"monthBar"})),g);progress()}
 MONTHS.forEach((n,i)=>$("#monthBtns").append(el("button",{"aria-label":n,onclick:()=>{month=i;renderMonth()}},n.slice(0,3))));
 
-/* Semana */
-const DAYS=[["Segunda","Treino","ADM: definir a primeira entrega","Inglês: vocabulário"],["Terça","Caminhada ou mobilidade","ADM: bloco de foco","Inglês: escuta"],["Quarta","Treino","ADM: pendências","Inglês: conversação"],["Quinta","Caminhada ou mobilidade","IA: aplicar em uma tarefa","Inglês: leitura"],["Sexta","Treino","ADM: fechar a semana","Inglês: revisão"],["Sábado","Movimento livre","Família e lazer","Inglês: série ou podcast"],["Domingo","Descanso ativo","Planejar a semana e revisar finanças","Inglês: leitura leve · Fé e família"]];
-DAYS.forEach(([d,move,focus,eng],i)=>$("#week").append(win("",el("h3",{},d),el("dl",{},
-el("dt",{},"5:30 · Acordar"),el("dd",{},"Fé · água · luz natural"),el("dt",{},"Manhã"),el("dd",{},move),el("dt",{},"Dia"),el("dd",{},focus),el("dt",{},"Fim do dia"),el("dd",{},eng+" · registro diário de EQI"),el("dt",{},"21:00 · Telas off"),el("dd",{},"Cuidados pessoais e desaceleração"),el("dt",{},"21:30–5:30 · Sono"),el("dd",{},i===6?"Semana planejada, dormir":"Dormir")))));
-
-/* Rotina por dia: [horário, "T" tarefa | "E" estudo, índice da área, título]. 0 = segunda */
+/* Rotina única (Semana e Agenda). Item: [horário, "T" tarefa | "E" estudo, área, título, detalhe]. 0 = segunda */
+const DAYS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
 const AM=["Treino","Caminhada ou mobilidade","Treino","Caminhada ou mobilidade","Treino","Movimento livre","Descanso ativo"];
 const ENG=["vocabulário","escuta","conversação","leitura","revisão","série ou podcast","leitura leve"];
-const EXTRA=[
-[["08:00","T",5,"ADM: definir a primeira entrega"],["12:30","T",4,"Registrar gastos"]],
-[["08:00","T",5,"ADM: bloco de foco"],["12:30","E",10,"Estudo de IA"]],
-[["08:00","T",5,"ADM: resolver pendências"],["12:30","E",4,"Estudo de finanças"]],
-[["08:00","E",5,"Estudo de ADM: processos"],["12:30","E",10,"IA: aplicar em uma tarefa"]],
-[["08:00","T",5,"ADM: fechar a semana"],["12:30","T",4,"Conferir o orçamento"]],
-[["09:00","T",7,"Tempo com a família"],["14:00","T",9,"Bloco de lazer"]],
-[["09:00","T",7,"Fé e família"],["15:00","T",9,"Descanso e lazer"],["16:00","T",5,"Planejar a semana"],["17:00","T",4,"Revisar as finanças"]]];
+const NOTE="12:30 é um bloco sugerido e ajustável, não é horário oficial da faculdade nem da EQI.";
+const ADM_STUDY=["12:30","E",5,"ADM — faculdade: estudo e entregas","Revisar a matéria da faculdade, fazer exercícios e conferir as próximas entregas."];
+const EQI_STUDY=["12:30","E",3,"EQI — capacitação: aula e aplicação","Assistir ou fazer o módulo de capacitação, anotar e aplicar um ponto."];
+const SAT=[["10:30","E",4,"Estudo de finanças"],["10:30","E",10,"Estudo de IA"]];
+function baseItems(w,parity){const list=[["05:30","T",2,"Acordar 5:30"],["05:40","T",0,"Momento de fé"],["06:15","T",1,AM[w]],["07:15","T",8,"Cuidado pessoal"],["18:30","E",6,"Inglês: "+ENG[w]],["21:00","T",2,"Telas off (até 21h)"],["21:30","T",2,"Dormir"],["","T",3,"Registro diário de EQI"]];
+if(w<5)list.push(["08:00","T",5,"ADM: pendências"],w%2?EQI_STUDY:ADM_STUDY,["19:30","T",7,"Presença em casa, sem telas"]);
+if(w===5)list.push(["09:00","T",7,"Tempo com a família"],parity===undefined?["10:30","E",4,"Finanças ou IA (semanas alternadas)"]:SAT[parity],["14:00","T",9,"Bloco de lazer"]);
+if(w===6)list.push(["09:00","T",7,"Fé e família"],["15:00","T",9,"Descanso e lazer"],["16:00","T",5,"Planejar a semana"],["17:00","T",4,"Revisar as finanças"]);
+return list}
+const byTime=(a,b)=>(a[0]||"99").localeCompare(b[0]||"99");
+const kindName=k=>k==="E"?"Estudo":"Tarefa";
+
+/* Semana */
+DAYS.forEach((day,w)=>$("#week").append(win("",el("h3",{},day),el("ol",{class:"items"},...baseItems(w).sort(byTime).map(([time,k,a,title])=>el("li",{class:"slot"+(k==="E"?" estudo":"")},el("b",{},time||"Sem horário")," ",el("span",{class:"kind"},kindName(k)),el("div",{},title)))))));
+
 function itemsOf(d){const w=(d.getDay()+6)%7,m=d.getMonth();
-const list=[["05:30","T",2,"Acordar 5:30"],["05:40","T",0,"Momento de fé"],["06:15","T",1,AM[w]],["07:15","T",8,"Cuidado pessoal"],...EXTRA[w],["18:30","E",6,"Inglês: "+ENG[w]],["21:00","T",2,"Telas off (até 21h)"],["21:30","T",2,"Dormir"],["","T",3,"Registro diário de EQI"]];
-if(w<5)list.push(["19:30","T",7,"Presença em casa, sem telas"]);
+const week=Math.floor((Date.UTC(d.getFullYear(),m,d.getDate())-Date.UTC(2026,11,28))/6048e5);
+const list=baseItems(w,week%2);
 if(d.getDate()===1)list.push(["07:45","T",5,"Abrir o mês: "+PLAN[m][0]]);
 if(d.getDate()===lastDay(m).getDate())list.push(["17:30","T",5,"Revisão de "+MONTHS[m]]);
-return list.sort((a,b)=>(a[0]||"99").localeCompare(b[0]||"99"))}
-const kindName=k=>k==="E"?"Estudo":"Tarefa";
+return list.sort(byTime)}
 let opener=null;
-function openItem(d,[time,k,a,title],button){const m=d.getMonth(),[meta,plano,x,y]=PLAN[m][3][a].split("|");opener=button;
+function openItem(d,[time,k,a,title,detail],button){const m=d.getMonth(),[meta,plano,x,y]=PLAN[m][3][a].split("|");opener=button;
 $("#popTitle").textContent=title;
 $("#popBody").replaceChildren(el("p",{},`${br(d)}/2027 · ${time||"Sem horário definido"} · ${AREAS[a][0]}`),el("span",{class:"kind"+(k==="E"?" estudo":"")},kindName(k)),
-el("dl",{},el("dt",{},"Meta"),el("dd",{},meta),el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano),el("dt",{},"Ações"),el("dd",{},list([x,y]))));
+el("dl",{},...(detail?[el("dt",{},"Neste bloco"),el("dd",{},detail)]:[]),el("dt",{},"Meta"),el("dd",{},meta),el("dt",{},"Prazo"),el("dd",{},br(lastDay(m))+"/2027"),el("dt",{},"Plano"),el("dd",{},plano,...(detail?[el("p",{},"Observação: "+NOTE)]:[])),el("dt",{},"Ações"),el("dd",{},list([x,y]))));
 $("#pop").showModal();$("#pop").scrollTop=0}
 $("#popClose").onclick=()=>$("#pop").close();
 $("#pop").addEventListener("close",()=>opener&&opener.focus());
